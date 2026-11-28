@@ -1,0 +1,113 @@
+# Firmware bauen und als GitHub-Release veröffentlichen (ESP32, Arduino)
+# =========================================================================
+# Vorlage aus Lumen 8 (github.com/Feineflammen/Lumen8), MIT-Lizenz, © 2026 Feineflammen.
+#
+# Ablauf bei jedem Push auf main, der etwas unter firmware/ ändert:
+#   1. esp32-Core und Bibliotheken installieren
+#   2. Sketch kompilieren, Build-Nummer und Repo-Name werden in die Firmware geschrieben
+#   3. Release  firmware-N  anlegen mit
+#        <SKETCH>_komplett.bin  → per USB auf einen leeren ESP32 (Adresse 0x0)
+#        <SKETCH>_app.bin       → für Updates (übers Netz oder Hochladen im Browser)
+#   4. Geräte mit GitHubOTA.h sehen das neue Release und installieren es auf Knopfdruck
+#
+# Anpassen: nur den Block  env:  unten.
+
+name: Firmware bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - '.github/workflows/firmware.yml'
+  workflow_dispatch:            # zusätzlich: Knopf „Run workflow“ im Reiter Actions
+
+permissions:
+  contents: write               # nötig, um Releases anzulegen
+
+env:
+  SKETCH: MeinGeraet            # Ordner unter firmware/ (Ordner und .ino heißen gleich)
+  CHIP: esp32s3                 # esp32s3 | esp32c3 | esp32c6 | esp32
+  # Board und Einstellungen wie im Menü „Werkzeuge“ der Arduino-IDE.
+  # Wichtig: ein Partition Scheme MIT OTA (min_spiffs oder default), sonst gehen keine Updates.
+  FQBN: esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs,FlashSize=4M
+  FLASH_SIZE: 4MB
+  # Bibliotheken aus dem Bibliotheksverwalter, mit Komma getrennt, z. B.: WebSockets,Adafruit NeoPixel
+  LIBS: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-esp32-${{ runner.os }}-${{ env.LIBS }}-v1
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: esp32-Core und Bibliotheken installieren
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          if [ -n "$LIBS" ]; then
+            IFS=',' read -ra L <<< "$LIBS"
+            for lib in "${L[@]}"; do arduino-cli lib install "$(echo "$lib" | xargs)"; done
+          fi
+          arduino-cli core list
+
+      - name: Kompilieren
+        run: |
+          arduino-cli compile \
+            --fqbn "$FQBN" \
+            --build-property "compiler.cpp.extra_flags=-DFW_BUILD=${{ github.run_number }} -DFW_REPO=${{ github.repository }} -DFW_ASSET=${SKETCH}_app.bin" \
+            --export-binaries --output-dir build \
+            "firmware/$SKETCH"
+          ls -la build
+
+      - name: Komplett-Image bauen (Bootloader + Partitionen + App)
+        run: |
+          mkdir -p dist
+          cp "build/$SKETCH.ino.bin" "dist/${SKETCH}_app.bin"
+          if [ -f "build/$SKETCH.ino.merged.bin" ]; then
+            cp "build/$SKETCH.ino.merged.bin" "dist/${SKETCH}_komplett.bin"
+          else
+            pip install esptool
+            BOOT=0x0; [ "$CHIP" = "esp32" ] && BOOT=0x1000
+            BOOTAPP=$(ls ~/.arduino15/packages/esp32/hardware/esp32/*/tools/partitions/boot_app0.bin | head -1)
+            esptool.py --chip "$CHIP" merge_bin -o "dist/${SKETCH}_komplett.bin" --flash_mode dio --flash_size "$FLASH_SIZE" \
+              $BOOT "build/$SKETCH.ino.bootloader.bin" 0x8000 "build/$SKETCH.ino.partitions.bin" \
+              0xe000 "$BOOTAPP" 0x10000 "build/$SKETCH.ino.bin"
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.SKETCH }}_firmware
+          path: dist/*.bin
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: firmware-${{ github.run_number }}
+          name: ${{ env.SKETCH }} Firmware ${{ github.run_number }}
+          make_latest: true
+          files: dist/*.bin
+          body: |
+            Automatisch gebaut aus ${{ github.sha }}.
+
+            **${{ env.SKETCH }}_komplett.bin** per USB auf einen leeren ESP32 flashen (Adresse **0x0**):
+            1. In Chrome oder Edge https://espressif.github.io/esptool-js/ öffnen.
+            2. ESP32 per USB anstecken, **Connect**, Port wählen.
+               Klappt das nicht: BOOT-Knopf halten, USB anstecken, BOOT loslassen, nochmal Connect.
+            3. Flash Address **0x0**, Datei **${{ env.SKETCH }}_komplett.bin**, **Program**.
+            4. USB ab- und wieder anstecken.
+
+            **${{ env.SKETCH }}_app.bin** ist nur die App: Geräte im WLAN holen sie sich auf Knopfdruck selbst,
+            ohne Internet geht sie über die Seite /update des Geräts.
