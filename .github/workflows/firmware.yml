@@ -1,0 +1,90 @@
+name: Firmware bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'firmware/**'
+      - 'app/**'
+      - 'tools/**'
+      - '.github/workflows/firmware.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-esp32-${{ runner.os }}-v1
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: esp32-Core und Bibliothek installieren
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+          arduino-cli lib install "WebSockets"
+          arduino-cli core list
+
+      - name: Lumen in die Firmware packen
+        run: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h
+
+      - name: Kompilieren (ESP32-S3, USB CDC On Boot, Huge APP, 4 MB)
+        run: |
+          arduino-cli compile \
+            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=huge_app,FlashSize=4M" \
+            --export-binaries --output-dir build \
+            firmware/lumen8_rack
+          ls -la build
+
+      - name: Komplett-Image bauen (Bootloader + Partitionen + App, für Adresse 0x0)
+        run: |
+          mkdir -p dist
+          cp build/lumen8_rack.ino.bin dist/lumen8_rack_app.bin
+          if [ -f build/lumen8_rack.ino.merged.bin ]; then
+            cp build/lumen8_rack.ino.merged.bin dist/lumen8_rack_komplett.bin
+          else
+            pip install esptool
+            BOOTAPP=$(ls ~/.arduino15/packages/esp32/hardware/esp32/*/tools/partitions/boot_app0.bin | head -1)
+            esptool.py --chip esp32s3 merge_bin -o dist/lumen8_rack_komplett.bin --flash_mode dio --flash_size 4MB \
+              0x0 build/lumen8_rack.ino.bootloader.bin 0x8000 build/lumen8_rack.ino.partitions.bin \
+              0xe000 "$BOOTAPP" 0x10000 build/lumen8_rack.ino.bin
+          fi
+          ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lumen8_rack_firmware
+          path: dist/*.bin
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: firmware-${{ github.run_number }}
+          name: Lumen8-Rack Firmware ${{ github.run_number }}
+          make_latest: true
+          files: dist/*.bin
+          body: |
+            Automatisch gebaut aus ${{ github.sha }}.
+
+            **lumen8_rack_komplett.bin** auf einen leeren oder fremden ESP32-S3 flashen (Adresse **0x0**):
+            1. In Chrome oder Edge https://espressif.github.io/esptool-js/ öffnen.
+            2. ESP32-S3 per USB anstecken, Baudrate 921600, **Connect**, den Port des ESP32 wählen.
+               Klappt das Verbinden nicht: BOOT-Knopf gedrückt halten, USB anstecken, BOOT loslassen, nochmal Connect.
+            3. Flash Address **0x0**, Datei **lumen8_rack_komplett.bin** wählen, **Program**.
+            4. Danach USB ab- und wieder anstecken.
+
+            **lumen8_rack_app.bin** ist nur die App (Adresse 0x10000), für Updates mit eigenem Werkzeug.
+
+            Danach: WLAN „Lumen8-Rack“ (Passwort lumen8rack), im Browser http://192.168.4.1 öffnen.
