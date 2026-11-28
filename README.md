@@ -31,7 +31,7 @@ Jede Änderung an `app/`, `firmware/` oder `tools/` baut GitHub Actions automati
 
 **Updates:** Hängt das Rack im Heim-WLAN, sucht es beim Start und dann täglich auf GitHub nach neuer Firmware. Lumen zeigt dann „Rack-Update verfügbar“ mit **INSTALLIEREN** und **SPÄTER**. Installiert wird nur auf Knopfdruck. Ohne Internet: auf der Einstellungsseite `lumen8_rack_app.bin` hochladen.
 
-**Pult:** Unter der Bühne lässt sich zwischen **PROFI-PULT** und **DMX-192 · EINSTEIGER** umschalten (das typische 30-€-Pult mit 12 Scannern, 8 Fadern, Szenen, Bänken und Chases). Auf dem Handy hochkant liegt das DMX-192 quer, so wie auf dem Tisch. Dazu gibt es die Lernstufe „Kleine Pulte“.
+**Pult:** Unter der Bühne lässt sich zwischen drei Pulten umschalten: **PROFI-PULT**, **DMX-192 · EINSTEIGER** (das typische 30-€-Pult mit 12 Scannern, 8 Fadern, Szenen, Bänken und Chases) und **PARTY · GANZ EINFACH** (8 Farben, 6 Effekte, Tap-Tempo mit bis zu 8 Schlägen; Effekte setzen immer auf dem nächsten Schlag ein). Auf dem Handy hochkant liegt das DMX-192 quer, so wie auf dem Tisch. Dazu gibt es die Lernstufe „Kleine Pulte“.
 
 **Puppen-Pixel:** Vom Rack geladen ist der Puppen-Patch voreingestellt: MH 01–08 als Puppen-PARs mit Dimmer + RGB (4 Kanäle) auf den Adressen 1, 17, 33 … Lumen rechnet das für das Rack in die einzelnen LEDs um (Spalte „LEDs am Rack“ im PATCH).
 
