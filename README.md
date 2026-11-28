@@ -10,11 +10,14 @@ Virtuelles Lichtpult mit 3D-Bühne, Lernprogramm und Ausgabe an echtes Licht –
 |---|---|
 | `app/` | Lumen 8 als einzelne HTML-Datei |
 | `firmware/lumen8_rack/` | Firmware für den ESP32-S3 im Rack (WLAN, Webserver mit Lumen, WebSocket, USB, WS2812-Pixel) |
-| `tools/` | Hilfsskripte (packt Lumen in die Firmware) |
+| `tools/` | Hilfsskripte: packt Lumen in die Firmware, simuliertes Rack zum Testen ohne Hardware |
+| `docs/` | Anleitungen, z. B. [Updates & Releases](docs/UPDATES.md) |
 | `props/` | 3D-Teile zum Drucken: Traverse, Würfel, PAR, Bar, Reparaturhülsen, Flightcase-Rack (Python-Skripte, die die STL-Dateien erzeugen) |
 | `.github/workflows/` | Baut Firmware und 3D-Teile bei jeder Änderung automatisch |
 
 ## Firmware ohne Arduino-IDE
+
+Ausführlich, auch für Mitmacher und Forks: **[docs/UPDATES.md](docs/UPDATES.md)** (Ablauf, Flashen, Releases, eigener Fork, Fehlersuche).
 
 Jede Änderung an `app/`, `firmware/` oder `tools/` baut GitHub Actions automatisch. Die fertigen Dateien liegen unter **Releases** (rechts auf der Repo-Seite):
 

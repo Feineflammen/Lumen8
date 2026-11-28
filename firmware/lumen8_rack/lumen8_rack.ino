@@ -302,7 +302,13 @@ static void tryHome() {
 #ifndef LUMEN8_BUILD
 #define LUMEN8_BUILD 0                                // GitHub Actions setzt hier die Release-Nummer ein
 #endif
-#define RELEASES_URL "https://github.com/Feineflammen/Lumen8/releases"
+// Woher Updates kommen. GitHub Actions setzt hier das Repo ein, aus dem gebaut wurde (auch bei Forks).
+#ifndef LUMEN8_REPO
+#define LUMEN8_REPO Feineflammen/Lumen8
+#endif
+#define LUMEN8_STR2(x) #x
+#define LUMEN8_STR(x) LUMEN8_STR2(x)
+#define RELEASES_URL "https://github.com/" LUMEN8_STR(LUMEN8_REPO) "/releases"
 static int      latestBuild = -1;                     // neueste Firmware auf GitHub (-1 = noch nicht gefragt)
 static uint32_t lastCheckMs = 0;
 static bool     checkNow = false, otaNow = false, otaRunning = false;
@@ -396,7 +402,7 @@ static void sendSetup(const char* msg = nullptr) {
   if (staUp()) { p += F(" oder <b>http://"); p += ip; p += F("</b>"); }
   p += F("</div><div class='box'><b>Firmware</b><br>Installiert: ");
   p += LUMEN8_BUILD ? String("firmware-") + LUMEN8_BUILD : String("selbst gebaut");
-  p += F("<br>Neueste auf GitHub: ");
+  p += F("<br>Update-Quelle: github.com/" LUMEN8_STR(LUMEN8_REPO) "<br>Neueste auf GitHub: ");
   p += latestBuild > 0 ? String("firmware-") + latestBuild : String("noch nicht gefragt");
   if (otaMsg.length()) { p += F("<br><span class='m'>"); p += htmlEscape(otaMsg); p += F("</span>"); }
   p += F("<form method='post' action='/setup'><input type='hidden' name='action' value='check'><button class='g' type='submit'>Nach Update suchen</button></form>");

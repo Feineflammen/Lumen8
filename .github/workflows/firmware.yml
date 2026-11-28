@@ -44,7 +44,7 @@ jobs:
         run: |
           arduino-cli compile \
             --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs,FlashSize=4M" \
-            --build-property "compiler.cpp.extra_flags=-DLUMEN8_BUILD=${{ github.run_number }}" \
+            --build-property "compiler.cpp.extra_flags=-DLUMEN8_BUILD=${{ github.run_number }} -DLUMEN8_REPO=${{ github.repository }}" \
             --export-binaries --output-dir build \
             firmware/lumen8_rack
           ls -la build
