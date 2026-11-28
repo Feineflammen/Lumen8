@@ -347,7 +347,7 @@ static void installUpdate() {
   Serial.printf("[Lumen8-Rack] Update: lade %s\n", url.c_str());
   otaRunning = true;
   if (STATUS_PIN >= 0) { status.setPixelColor(0, Pixels::Color(0, 0, 40)); status.show(); }   // blau = Update läuft
-  ws.disconnectAll();
+  ws.disconnect();
   esp_http_client_config_t c = {};
   c.url = url.c_str();
   c.crt_bundle_attach = esp_crt_bundle_attach;
@@ -486,7 +486,7 @@ static void setupWifi() {
     if (ok) { delay(800); ESP.restart(); }
   }, []() {
     HTTPUpload& u = http.upload();
-    if (u.status == UPLOAD_FILE_START) { ws.disconnectAll(); otaRunning = true; Update.begin(UPDATE_SIZE_UNKNOWN); }
+    if (u.status == UPLOAD_FILE_START) { ws.disconnect(); otaRunning = true; Update.begin(UPDATE_SIZE_UNKNOWN); }
     else if (u.status == UPLOAD_FILE_WRITE) { Update.write(u.buf, u.currentSize); }
     else if (u.status == UPLOAD_FILE_END) { Update.end(true); otaRunning = false; }
     else if (u.status == UPLOAD_FILE_ABORTED) { Update.abort(); otaRunning = false; }
