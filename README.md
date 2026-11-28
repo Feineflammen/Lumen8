@@ -11,7 +11,8 @@ Virtuelles Lichtpult mit 3D-Bühne, Lernprogramm und Ausgabe an echtes Licht –
 | `app/` | Lumen 8 als einzelne HTML-Datei |
 | `firmware/lumen8_rack/` | Firmware für den ESP32-S3 im Rack (WLAN, Webserver mit Lumen, WebSocket, USB, WS2812-Pixel) |
 | `tools/` | Hilfsskripte (packt Lumen in die Firmware) |
-| `.github/workflows/` | Baut die Firmware bei jeder Änderung automatisch |
+| `props/` | 3D-Teile zum Drucken: Traverse, Würfel, PAR, Bar, Reparaturhülsen, Flightcase-Rack (Python-Skripte, die die STL-Dateien erzeugen) |
+| `.github/workflows/` | Baut Firmware und 3D-Teile bei jeder Änderung automatisch |
 
 ## Firmware ohne Arduino-IDE
 
@@ -33,3 +34,19 @@ Pins: GPIO6 → 330 Ω → Din der ersten WS2812 · GPIO7 DATA-LED · GPIO5 WLAN
 ## Selbst kompilieren (Arduino-IDE)
 
 Board „ESP32S3 Dev Module“, USB CDC On Boot „Enabled“, Flash Size „4MB“, Partition Scheme „Huge APP (3MB No OTA/1MB SPIFFS)“, Bibliothek „WebSockets“ von Markus Sattler. Vorher `python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h` ausführen.
+
+## 3D-Teile
+
+Die fertigen STL-Dateien liegen unter **Releases** als „Lumen8 3D-Teile“ (ZIP mit allem oder einzeln). Sie werden aus den Skripten in `props/` erzeugt, Maße und Passungen stehen oben in den Skripten. Anleitungen: [props/README.md](props/README.md) (Bühne) und [props/README_rack.md](props/README_rack.md) (Rack).
+
+![PAR im Schnitt](props/bilder/par_section.png)
+![Zelt aus Traversen und Würfeln](props/bilder/tent_preview.png)
+![Flightcase-Rack](props/bilder/rack_preview.png)
+
+## Lizenz
+
+- **Code** (App, Firmware, Skripte): [MIT](LICENSE) · © 2026 Feineflammen. Jeder darf alles damit machen, solange der Copyright-Hinweis erhalten bleibt.
+- **3D-Modelle** (STL): [CC BY 4.0](props/LICENSE) · © 2026 Feineflammen. Drucken, teilen, verändern, auch kommerziell, mit Namensnennung.
+- **Demo-Musik in Lumen:** KI-generiert (ChatGPT).
+- **Fremde Bestandteile der Firmware:** Arduino-Core für ESP32 (Espressif) und die Bibliothek „WebSockets“ (Markus Sattler) stehen unter LGPL-2.1. Der komplette Quellcode und die Build-Anleitung liegen hier im Repo, damit lässt sich die Firmware jederzeit mit geänderten Bibliotheken neu bauen.
+- Art-Net™ Designed by and Copyright Artistic Licence Engineering Ltd. Genannte Pult-Hersteller und Marken gehören ihren Inhabern; Lumen 8 steht in keiner Verbindung zu ihnen.

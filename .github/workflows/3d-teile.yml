@@ -1,0 +1,64 @@
+name: 3D-Teile bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'props/**'
+      - '.github/workflows/3d-teile.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Python-Pakete installieren
+        run: pip install numpy scikit-image
+
+      - name: STL-Dateien erzeugen
+        run: |
+          cd props
+          python lumen8_props.py ../dist/buehne
+          python lumen8_rack.py ../dist/rack
+
+      - name: Dateien prüfen (geschlossen, keine kaputten Dreiecke)
+        run: |
+          python props/tools/check.py dist/buehne
+          python props/tools/check.py dist/rack
+
+      - name: Packen
+        run: |
+          cp props/README.md dist/buehne/LIESMICH_Buehne.md
+          cp props/README_rack.md dist/rack/LIESMICH_Rack.md
+          cp props/LICENSE dist/LIZENZ_CC-BY-4.0.txt
+          cd dist && zip -r ../Lumen8_3D_Teile.zip . && cd ..
+          ls -la Lumen8_3D_Teile.zip
+
+      - name: Release veröffentlichen
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: 3d-${{ github.run_number }}
+          name: Lumen8 3D-Teile ${{ github.run_number }}
+          make_latest: false
+          files: |
+            Lumen8_3D_Teile.zip
+            dist/buehne/*.stl
+            dist/rack/*.stl
+          body: |
+            Automatisch gebaut aus ${{ github.sha }}.
+
+            **Lumen8_3D_Teile.zip** enthält alles: Bühne (Traverse, Würfel, PAR, Bar, Reparaturhülsen …) und das Mini-Flightcase-Rack, dazu die Anleitungen.
+            Einzelne Teile kannst du auch direkt hier unten herunterladen.
+
+            Material PETG, Stifte aus 1,75-mm-Filament. Druckrichtung und Anzahl stehen in den LIESMICH-Dateien.
+
+            Lizenz: CC BY 4.0 · Urheber: Feineflammen
