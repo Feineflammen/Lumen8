@@ -924,7 +924,7 @@ main{padding:13px 0 25px}
 <div aria-hidden="true" class="brand-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M4 20V8M10 20V3M16 20V10M22 20V6"></path><path d="M2 13h4M8 8h4M14 15h4M20 11h3"></path></svg></div>
 <div><div class="wordmark">LUMEN 8</div><div class="brand-meta">CONSOLE EDITION / VIRTUAL DESK</div></div>
 <div class="vdiv"></div>
-<div class="show-title"><div class="show-name">DEMO VENUE / SHOW 01</div><div class="show-caption">Nightdrive Demo · Lumen 8 · Version 1.3.1</div></div>
+<div class="show-title"><div class="show-name">DEMO VENUE / SHOW 01</div><div class="show-caption">Nightdrive Demo · Lumen 8 · Version 1.3.2</div></div>
 <div class="top-actions">
 <span class="online" id="onlinePill">SIMULATION ONLINE</span>
 <button class="btn demo-top" id="demoBtn" title="Komplette Demo-Show mit Musik starten">▶ DEMO</button>
@@ -1215,7 +1215,7 @@ main{padding:13px 0 25px}
 </div></dialog>
 <dialog class="ai-notice" id="aiNotice"><div class="ai-notice-body"><div class="ai-notice-icon">🤖</div><h2>Kurz bevor's losgeht</h2><p class="ai-notice-lead">Dieses Programm wurde von einer KI gebaut. Also denk dran: <b>Da kann auch Bullshit drinstehen.</b></p><ul><li>Lektionen, Glossar und Quizantworten hat keine Fachkraft geprüft. Wenn dir was komisch vorkommt, frag lieber jemanden, der sich auskennt.</li><li>Bei Sicherheitsthemen wie Rigging, Strom, Pyro, Laser und Nebel zählen die echten Vorschriften und die Leute vor Ort, nicht LUMEN.</li><li>Wenn du echte Scheinwerfer anschließt, liegt die Verantwortung bei dir. Erst ohne Publikum testen.</li></ul><button class="btn btn-primary" id="aiNoticeOk" type="button">VERSTANDEN, LOS GEHT'S</button><button class="ai-notice-legal" id="aiNoticeLegal" type="button">Rechtliches, Marken &amp; Datenschutz</button></div></dialog>
 <dialog class="legal-dialog" id="legalDialog"><div class="dialog-header"><h2>Rechtliches &amp; Hinweise</h2><button class="tiny-btn" data-close="legalDialog">SCHLIESSEN ✕</button></div><div class="dialog-body legal-body">
-<p class="legal-version"><b>Lumen 8</b> · Console Edition · Version 1.3.1</p>
+<p class="legal-version"><b>Lumen 8</b> · Console Edition · Version 1.3.2</p>
 <section id="legalImpressum" hidden><h3>Impressum</h3><p id="legalImpressumText"></p></section>
 <section><h3>Was Lumen 8 ist</h3><p>Lumen 8 ist ein Lern- und Hobby-Werkzeug: ein virtuelles Lichtpult mit Simulation, Lernprogramm und optionalem DMX-Ausgang. Es ist kein Ersatz für ein professionelles Show-Pult mit Backup und keine Ausbildung oder Qualifikation.</p></section>
 <section><h3>Mit KI erstellt · ohne Gewähr</h3><p>Programm, Lektionen, Glossar und Quizfragen wurden mit Hilfe einer KI erstellt und nicht von Fachleuten geprüft. Sie können Fehler enthalten. Alle Angaben ohne Gewähr.</p></section>
@@ -2863,7 +2863,10 @@ main{padding:13px 0 25px}
       }
       dmxOut.connected=true;dmxOut.fpsT=performance.now();dmxOut.fpsN=0;
       clearInterval(dmxOut.timer);dmxOut.timer=setInterval(dmxTick,dmxOut.kind==='open'||dmxOut.kind==='ws'?30:25);
-      learnEvent('dmxConnect',{kind:dmxOut.kind});toast('Interface verbunden · Ausgang ist noch GESICHERT (alles 0)');
+      learnEvent('dmxConnect',{kind:dmxOut.kind});
+      // Puppen-Pixel am Rack: da bewegt sich nichts, also gleich scharf statt erst freischalten
+      if(rackPixelMode()){dmxOut.armed=true;learnEvent('dmxArm',{on:true,auto:true});toast('Rack verbunden · Puppen-Pixel leuchten sofort mit');}
+      else toast('Interface verbunden · Ausgang ist noch GESICHERT (alles 0)');
     }catch(e){dmxOut.connected=false;dmxOut.lastErr=e.name==='NotFoundError'?'Kein Gerät ausgewählt':e.name==='UsbStepError'?e.message+(e.inner==='SecurityError'?' → Android hat den Zugriff nicht erlaubt.':' → Läuft der Sketch (Selbsttest beim Einschalten)? Steckt eine andere App am Gerät?'):(e.message||String(e));toast('Verbindung fehlgeschlagen: '+dmxOut.lastErr);}
     updateDmxOutUI();
   }
@@ -2877,7 +2880,7 @@ main{padding:13px 0 25px}
   }
   function dmxArm(on){
     if(!dmxOut.connected){toast('Erst ein Interface verbinden');return;}
-    if(on&&!confirm('Ausgang SCHARF schalten?\n\nAb jetzt steuert LUMEN echte Scheinwerfer.\n• Niemand im Schwenkbereich der Moving Heads\n• Nicht direkt in helle Scheinwerfer oder Strobes schauen\n• Erst ohne Publikum testen\n\nPyro, Laser, Nebel und andere Effekte werden NIE ausgegeben.'))return;
+    if(on&&!rackPixelMode()&&!confirm('Ausgang SCHARF schalten?\n\nAb jetzt steuert LUMEN echte Scheinwerfer.\n• Niemand im Schwenkbereich der Moving Heads\n• Nicht direkt in helle Scheinwerfer oder Strobes schauen\n• Erst ohne Publikum testen\n\nPyro, Laser, Nebel und andere Effekte werden NIE ausgegeben.'))return;
     dmxOut.armed=on;learnEvent('dmxArm',{on});updateDmxOutUI();toast(on?'DMX-Ausgang SCHARF':'DMX-Ausgang gesichert · alle Kanäle 0');
   }
   function updateDmxOutUI(){
@@ -2932,6 +2935,7 @@ setInterval(()=>{if(count)console.log(count+' Art-Net-Pakete gesendet');count=0;
     // Vom Rack geladen? Dann gleich WLAN auswählen.
     if(location.protocol==='http:')fetch('/api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.lumen8rack){$('dmxKind').value='ws';updateDmxOutUI();toast('Lumen8-Rack erkannt · ⚡ ECHTES LICHT → VERBINDEN');
       if(RACK_FRESH&&!localStorage.getItem('lumen-rack-v1'))rackPuppetDefaults();
+      if(!dmxOut.connected)dmxConnect();           // vom Rack geladen: gleich verbinden
       rackUpdateBar(j);setTimeout(rackInfoPoll,40000);setInterval(rackInfoPoll,30*60*1000);
       if(!$('rackSetupLink')){const a=document.createElement('a');a.id='rackSetupLink';a.href='/setup';a.target='_blank';a.className='btn';a.textContent='⚙ RACK-EINSTELLUNGEN (WLAN)';a.style.cssText='display:inline-block;margin-top:8px;text-decoration:none';$('dmxSupport').after(a);}}}).catch(()=>{});
     if('usb' in navigator)navigator.usb.addEventListener('disconnect',e=>{if(dmxOut.usb&&e.device===dmxOut.usb)dmxDisconnect(true);});
