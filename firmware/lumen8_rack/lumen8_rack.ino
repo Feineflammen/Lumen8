@@ -1,5 +1,5 @@
 /*
-  Lumen 8 · Rack-Firmware · Version 5
+  Lumen 8 · Rack-Firmware · Version 6
   ===================================
   Der ESP32-S3 im Rack hat Lumen 8 an Bord, steuert die WS2812-Pixel der Puppenbühne und spricht WLAN und USB.
 
@@ -10,6 +10,11 @@
       Lumen dann unter http://lumen8.local oder unter der IP, die die Einstellungsseite bzw. dein Router anzeigt.
     • Ist das Heim-WLAN 30 Sekunden weg, geht das eigene WLAN „Lumen8-Rack“ wieder an.
       Alle 2 Minuten (wenn niemand im Rack-WLAN ist) versucht es das Heim-WLAN erneut.
+  UPDATES
+    • Im Heim-WLAN fragt das Rack beim Start und dann täglich bei GitHub nach einer neuen Firmware.
+      Lumen zeigt dann „Update verfügbar“ mit INSTALLIEREN und SPÄTER. Installiert wird nur auf Knopfdruck.
+    • Ohne Internet: auf der Einstellungsseite lumen8_rack_app.bin hochladen.
+    • Geht beim Update etwas schief, läuft die alte Firmware weiter.
   Der Demo-Song ist nicht auf dem Rack (zu groß). Lumen lädt ihn nach Rückfrage aus dem Internet.
 
   USB geht weiterhin (am PC „Enttec DMX USB Pro“, am Handy „WebUSB“).
@@ -43,6 +48,10 @@
 #include <ESPmDNS.h>
 #include <DNSServer.h>
 #include <WebSocketsServer.h>
+#include <Update.h>
+#include <esp_http_client.h>
+#include <esp_https_ota.h>
+#include <esp_crt_bundle.h>
 #include "soc/gpio_reg.h"
 #include "lumen8_page.h"        // Lumen 8, gzip-komprimiert (LUMEN_PAGE_GZ, LUMEN_PAGE_GZ_LEN)
 
@@ -289,6 +298,82 @@ static void tryHome() {
   lastStaTryMs = millis();
 }
 
+// ---------- Updates (GitHub-Releases von Feineflammen/Lumen8) ----------
+#ifndef LUMEN8_BUILD
+#define LUMEN8_BUILD 0                                // GitHub Actions setzt hier die Release-Nummer ein
+#endif
+#define RELEASES_URL "https://github.com/Feineflammen/Lumen8/releases"
+static int      latestBuild = -1;                     // neueste Firmware auf GitHub (-1 = noch nicht gefragt)
+static uint32_t lastCheckMs = 0;
+static bool     checkNow = false, otaNow = false, otaRunning = false;
+static String   otaMsg, locationHdr;
+
+static esp_err_t onHttpEvent(esp_http_client_event_t* e) {
+  if (e->event_id == HTTP_EVENT_ON_HEADER && strcasecmp(e->header_key, "Location") == 0) locationHdr = e->header_value;
+  return ESP_OK;
+}
+
+// fragt https://github.com/…/releases/latest und liest aus der Weiterleitung die Nummer (…/tag/firmware-N)
+static void checkUpdate() {
+  lastCheckMs = millis();
+  if (!staUp()) { otaMsg = "Kein Internet: Das Rack ist nicht im Heim-WLAN."; return; }
+  locationHdr = "";
+  esp_http_client_config_t c = {};
+  c.url = RELEASES_URL "/latest";
+  c.method = HTTP_METHOD_HEAD;
+  c.disable_auto_redirect = true;
+  c.event_handler = onHttpEvent;
+  c.crt_bundle_attach = esp_crt_bundle_attach;      // Zertifikate prüfen (eingebaute Liste der Stammzertifikate)
+  c.timeout_ms = 8000;
+  c.buffer_size = 4096;
+  c.buffer_size_tx = 1024;
+  esp_http_client_handle_t h = esp_http_client_init(&c);
+  esp_err_t err = esp_http_client_perform(h);
+  int code = esp_http_client_get_status_code(h);
+  esp_http_client_cleanup(h);
+  int p = locationHdr.indexOf("/tag/firmware-");
+  if (p >= 0) {
+    latestBuild = locationHdr.substring(p + 14).toInt();
+    otaMsg = latestBuild > LUMEN8_BUILD ? String("Update verfügbar: firmware-") + latestBuild : String("Firmware ist aktuell.");
+  } else {
+    otaMsg = String("Suche fehlgeschlagen (") + esp_err_to_name(err) + ", HTTP " + code + ").";
+  }
+  Serial.printf("[Lumen8-Rack] Update-Suche: %s\n", otaMsg.c_str());
+}
+
+static void installUpdate() {
+  if (latestBuild <= 0) { otaMsg = "Keine neuere Firmware bekannt."; return; }
+  String url = String(RELEASES_URL "/download/firmware-") + latestBuild + "/lumen8_rack_app.bin";
+  Serial.printf("[Lumen8-Rack] Update: lade %s\n", url.c_str());
+  otaRunning = true;
+  if (STATUS_PIN >= 0) { status.setPixelColor(0, Pixels::Color(0, 0, 40)); status.show(); }   // blau = Update läuft
+  ws.disconnectAll();
+  esp_http_client_config_t c = {};
+  c.url = url.c_str();
+  c.crt_bundle_attach = esp_crt_bundle_attach;
+  c.timeout_ms = 20000;
+  c.buffer_size = 4096;
+  c.buffer_size_tx = 4096;                          // GitHub leitet auf eine sehr lange Download-Adresse weiter
+  c.keep_alive_enable = true;
+  esp_https_ota_config_t oc = {};
+  oc.http_config = &c;
+  esp_err_t r = esp_https_ota(&oc);
+  if (r == ESP_OK) {
+    logLine("Update: installiert, starte neu");
+    delay(500);
+    ESP.restart();
+  }
+  otaRunning = false;
+  otaMsg = String("Update fehlgeschlagen (") + esp_err_to_name(r) + "). Die bisherige Firmware läuft weiter.";
+  Serial.printf("[Lumen8-Rack] %s\n", otaMsg.c_str());
+}
+
+static void manageUpdates(uint32_t now) {
+  if (otaNow) { otaNow = false; installUpdate(); return; }
+  bool due = staUp() && ((lastCheckMs == 0 && now > 20000) || (lastCheckMs && now - lastCheckMs > 24UL * 3600UL * 1000UL));
+  if (checkNow || due) { checkNow = false; checkUpdate(); }
+}
+
 // Einstellungsseite (Heim-WLAN)
 static void sendSetup(const char* msg = nullptr) {
   String ip = staUp() ? WiFi.localIP().toString() : String("–");
@@ -309,6 +394,15 @@ static void sendSetup(const char* msg = nullptr) {
   p += apOn ? F("an") : F("aus");
   p += F("</b><br>Im Heim-WLAN erreichst du Lumen unter <b>http://lumen8.local</b>");
   if (staUp()) { p += F(" oder <b>http://"); p += ip; p += F("</b>"); }
+  p += F("</div><div class='box'><b>Firmware</b><br>Installiert: ");
+  p += LUMEN8_BUILD ? String("firmware-") + LUMEN8_BUILD : String("selbst gebaut");
+  p += F("<br>Neueste auf GitHub: ");
+  p += latestBuild > 0 ? String("firmware-") + latestBuild : String("noch nicht gefragt");
+  if (otaMsg.length()) { p += F("<br><span class='m'>"); p += htmlEscape(otaMsg); p += F("</span>"); }
+  p += F("<form method='post' action='/setup'><input type='hidden' name='action' value='check'><button class='g' type='submit'>Nach Update suchen</button></form>");
+  if (latestBuild > LUMEN8_BUILD) p += F("<form method='post' action='/setup'><input type='hidden' name='action' value='install'><button type='submit'>Update installieren</button></form>");
+  p += F("<form method='post' action='/update' enctype='multipart/form-data' style='margin-top:14px'>Ohne Internet: <b>lumen8_rack_app.bin</b> hochladen"
+         "<input type='file' name='fw' accept='.bin' style='margin-top:8px'><button class='g' type='submit'>Hochladen &amp; installieren</button></form>");
   p += F("</div><form method='post' action='/setup'><label>WLAN-Name (SSID)</label><input name='ssid' maxlength='32' value='");
   p += htmlEscape(homeSsid);
   p += F("'><label>Passwort</label><input name='pass' type='password' maxlength='63' placeholder='leer lassen = unverändert'>"
@@ -320,6 +414,11 @@ static void sendSetup(const char* msg = nullptr) {
 }
 
 static void handleSetupPost() {
+  if (http.hasArg("action")) {
+    String a = http.arg("action");
+    if (a == "check") { checkUpdate(); sendSetup(otaMsg.c_str()); return; }
+    if (a == "install") { otaNow = true; sendSetup("Update wird geladen und installiert. Das dauert etwa eine Minute, danach startet das Rack neu. Diese Seite dann neu laden."); return; }
+  }
   if (http.hasArg("forget")) {
     prefs.remove("ssid"); prefs.remove("pass");
     sendSetup("Heim-WLAN gelöscht. Das Rack startet neu und macht wieder sein eigenes WLAN „Lumen8-Rack“ auf.");
@@ -367,9 +466,30 @@ static void setupWifi() {
   http.on("/setup", HTTP_GET, []() { sendSetup(); });
   http.on("/setup", HTTP_POST, handleSetupPost);
   http.on("/api/info", []() {
-    String j = String("{\"lumen8rack\":true,\"version\":5,\"mode\":\"") + (staUp() ? "heim" : "ap") + "\",\"ip\":\"" +
-               (staUp() ? WiFi.localIP().toString() : String("192.168.4.1")) + "\"}";
+    String j = String("{\"lumen8rack\":true,\"version\":6,\"build\":") + LUMEN8_BUILD + ",\"latest\":" + latestBuild +
+               ",\"update\":" + (latestBuild > LUMEN8_BUILD ? "true" : "false") + ",\"updating\":" + (otaRunning || otaNow ? "true" : "false") +
+               ",\"mode\":\"" + (staUp() ? "heim" : "ap") + "\",\"ip\":\"" + (staUp() ? WiFi.localIP().toString() : String("192.168.4.1")) + "\"}";
+    http.sendHeader("Cache-Control", "no-store");
     http.send(200, "application/json", j);
+  });
+  http.on("/api/update/check", HTTP_POST, []() { checkNow = true; http.send(200, "application/json", "{\"ok\":true}"); });
+  http.on("/api/update/install", HTTP_POST, []() {
+    if (latestBuild > LUMEN8_BUILD) { otaNow = true; http.send(200, "application/json", "{\"ok\":true}"); }
+    else http.send(409, "application/json", "{\"ok\":false}");
+  });
+  // Update von Hand: lumen8_rack_app.bin hochladen
+  http.on("/update", HTTP_POST, []() {
+    bool ok = !Update.hasError();
+    http.send(200, "text/html; charset=utf-8", ok
+      ? "<meta charset='utf-8'><body style='font-family:sans-serif;background:#0b1117;color:#dcf97b;padding:24px'>Update installiert. Das Rack startet neu &#8230; <a href='/' style='color:#dcf97b'>zurück zu Lumen</a> (in 20 Sekunden)</body>"
+      : "<meta charset='utf-8'><body style='font-family:sans-serif;background:#0b1117;color:#ff8080;padding:24px'>Update fehlgeschlagen. Hast du lumen8_rack_app.bin genommen (nicht die Komplett-Datei)? <a href='/setup' style='color:#dcf97b'>zurück</a></body>");
+    if (ok) { delay(800); ESP.restart(); }
+  }, []() {
+    HTTPUpload& u = http.upload();
+    if (u.status == UPLOAD_FILE_START) { ws.disconnectAll(); otaRunning = true; Update.begin(UPDATE_SIZE_UNKNOWN); }
+    else if (u.status == UPLOAD_FILE_WRITE) { Update.write(u.buf, u.currentSize); }
+    else if (u.status == UPLOAD_FILE_END) { Update.end(true); otaRunning = false; }
+    else if (u.status == UPLOAD_FILE_ABORTED) { Update.abort(); otaRunning = false; }
   });
   http.onNotFound([]() {                          // alles andere (auch Handy-Prüfseiten) → Lumen
     http.sendHeader("Location", apOn && !staUp() ? "http://192.168.4.1/" : "/", true);
@@ -403,7 +523,7 @@ static void report(uint32_t now) {
   if (now - last < 5000) return;
   last = now;
   if (lastUsbFrameMs && now - lastUsbFrameMs < 5000) return;     // Lumen schickt per USB: nicht dazwischenfunken
-  Serial.printf("[Lumen8-Rack] Version 5 · läuft seit %lu s · letzter Neustart: %s\n", (unsigned long)(now / 1000), resetReason());
+  Serial.printf("[Lumen8-Rack] Version 6 (Build %d) · läuft seit %lu s · letzter Neustart: %s\n", LUMEN8_BUILD, (unsigned long)(now / 1000), resetReason());
   if (staUp()) Serial.printf("[Lumen8-Rack] Heim-WLAN \"%s\": verbunden, IP %s, Signal %d dBm\n", homeSsid.c_str(), WiFi.localIP().toString().c_str(), (int)WiFi.RSSI());
   else if (homeSsid.length()) Serial.printf("[Lumen8-Rack] Heim-WLAN \"%s\": nicht verbunden\n", homeSsid.c_str());
   Serial.printf("[Lumen8-Rack] Eigenes WLAN \"%s\": %s · Geräte darin: %d\n", AP_SSID, apOn ? (apOk ? "an" : "FEHLER") : "aus", apOn ? (int)WiFi.softAPgetStationNum() : 0);
@@ -433,7 +553,7 @@ void setup() {
 #endif
   Serial.begin(115200);                  // USB, die Baudrate ist hier egal
   delay(1500);                           // Zeit, damit der Serielle Monitor nach dem Neustart wieder da ist
-  logLine("Start · Version 5");
+  logLine("Start · Version 6");
   Serial.print("[Lumen8-Rack] Letzter Neustart: "); Serial.println(resetReason());
   memset(dmx, 0, sizeof(dmx));
   for (int i = 0; i < 256; i++) gammaLut[i] = gamma8(i);
@@ -467,5 +587,6 @@ void loop() {
   showDataLed(now);
   showWlanLed(now);
   manageWifi(now);
+  manageUpdates(now);
   report(now);
 }

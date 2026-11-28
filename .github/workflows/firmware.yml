@@ -44,6 +44,7 @@ jobs:
         run: |
           arduino-cli compile \
             --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs,FlashSize=4M" \
+            --build-property "compiler.cpp.extra_flags=-DLUMEN8_BUILD=${{ github.run_number }}" \
             --export-binaries --output-dir build \
             firmware/lumen8_rack
           ls -la build
@@ -85,7 +86,7 @@ jobs:
             3. Flash Address **0x0**, Datei **lumen8_rack_komplett.bin** wählen, **Program**.
             4. Danach USB ab- und wieder anstecken.
 
-            **lumen8_rack_app.bin** ist nur die App (Adresse 0x10000), für Updates mit eigenem Werkzeug.
+            **lumen8_rack_app.bin** ist nur die App: zum Hochladen auf der Rack-Einstellungsseite (ohne Internet). Racks im Heim-WLAN finden das Update selbst und installieren es auf Knopfdruck.
 
             Danach: WLAN „Lumen8-Rack“ (Passwort lumen8rack), im Browser http://192.168.4.1 öffnen.
             Heim-WLAN einstellen: http://192.168.4.1/setup (oder in Lumen: ⚡ ECHTES LICHT → RACK-EINSTELLUNGEN).
