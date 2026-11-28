@@ -269,6 +269,41 @@ def floor_plate(x, y, z):
     d = D(d, sd_cyl(x, y, z, 'z', (0, 0), PIN_D / 2, 3, 11))
     return d
 
+# ------------------------------------------------------------------ Kabelclips
+CABLE_D = 3.6        # Kabel-Außendurchmesser (LAPP Unitronic LiYY 4x0,14 ≈ 3,5–4 mm). Der Ring hat innen Ø 4,0 und
+                     # eine Öffnung von 3,0 mm: Kabel von 3,4 bis 4,0 mm sitzen darin und fallen nicht heraus.
+CLIP_H = 5.0         # Höhe des Clips (entlang Rohr und Kabel)
+
+def _clip(x, y, z, ox, oy, sides):
+    """Ein Clip: Ring fürs Gurtrohr (Öffnung nach -y) und Kabelringe links/rechts (Öffnung nach außen)."""
+    ri_c, ro_c = TRUSS_CHORD / 2 + FIT, TRUSS_CHORD / 2 + FIT + 1.4
+    ri_k = max(CABLE_D / 2 + 0.2, 2.0)
+    ro_k = ri_k + 1.2
+    cx = ro_c + ro_k - 0.8
+    u, v = x - ox, y - oy
+    d = sd_cyl(u, v, z, 'z', (0, 0), ro_c, 0, CLIP_H)
+    for s in sides:
+        d = U(d, sd_cyl(u, v, z, 'z', (s * cx, 0), ro_k, 0, CLIP_H))
+        d = U(d, sd_box_mm(u, v, z, min(0, s * cx), max(0, s * cx), -1.6, 1.6, 0, CLIP_H))     # Steg
+        d = D(d, sd_cyl(u, v, z, 'z', (s * cx, 0), ri_k, -1, CLIP_H + 1))
+        a0, a1 = (cx, cx + ro_k + 1) if s > 0 else (-cx - ro_k - 1, -cx)
+        d = D(d, sd_box_mm(u, v, z, a0, a1, -(CABLE_D - 0.6) / 2, (CABLE_D - 0.6) / 2, -1, CLIP_H + 1))
+    d = D(d, sd_cyl(u, v, z, 'z', (0, 0), ri_c, -1, CLIP_H + 1))
+    d = D(d, sd_box_mm(u, v, z, -1.7, 1.7, -ro_c - 1, -0.5, -1, CLIP_H + 1))   # Öffnung 3,4 mm: Gurt (Ø 4) schnappt ein
+    return d
+
+def cable_clips(x, y, z):
+    """Kabelclips für die Traverse: 6 einfache (1 Kabel) und 4 doppelte (2 Kabel, je eins links und rechts vom Rohr).
+    Werden auf ein Gurtrohr (Ø 4) gedrückt und lassen sich darauf drehen; das Kabel wird seitlich eingedrückt.
+    Druck: so wie sie liegen, ohne Stützen. Die Ringe sind dann in jeder Schicht geschlossen und federn gut."""
+    d = None
+    for k in range(6):
+        c = _clip(x, y, z, (k % 3) * 16, (k // 3) * 10, (1,))
+        d = c if d is None else U(d, c)
+    for k in range(4):
+        d = U(d, _clip(x, y, z, 9 + (k % 2) * 22, 20 + (k // 2) * 10, (-1, 1)))
+    return d
+
 YOKE_FIT = -1.0      # Abstand der Bügelarme minus Gehäusebreite. Negativ = Arme klemmen das Gehäuse,
                      # damit es in jeder Neigung stehen bleibt. Zu stramm: -0.6, zu locker: -1.4
 SPOT_GAP = CAN_D + 2 * BOSS_OUT + YOKE_FIT
@@ -289,6 +324,7 @@ PARTS = {
     'bar_housing':       (bar_housing, (-BAR_X - 6, BAR_X + 6, -BAR_Y - 2, BAR_Y + 2, -1, BAR_DEPTH + 1), 0.22),
     'bar_yoke':          (make_yoke(BAR_GAP, BAR_DROP), (-BAR_GAP / 2 - 9, BAR_GAP / 2 + 9, -6, BAR_DROP + 10, -1, 5), 0.22),
     'truss_clamp':       (truss_clamp, (-17, 7, -7, 7, -1, 7), 0.15),
+    'cable_clips':       (cable_clips, (-5, 42, -5, 34, -1, CLIP_H + 1), 0.1),
     'floor_plate':       (floor_plate, (-17, 17, -14, 14, -1, 12), 0.22),
 }
 

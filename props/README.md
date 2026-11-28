@@ -12,6 +12,7 @@ Alle Teile liegen in Druckausrichtung, **ohne Stützmaterial** druckbar.
 | `truss_segment_100.stl` | Box-Traverse 20 × 20, 100 lang, Gurtrohre Ø 4 | 24 × 24 × 100 |
 | `truss_cube.stl` | Würfel (Box Corner) mit Stiftlöchern auf allen 6 Seiten: Ecke, T-Stück, Kreuzung, Bein, ganzes Zelt | 31 × 31 × 31 |
 | `repair_sleeves.stl` | 6 Reparaturhülsen (2× 8, 2× 12, 2× 16 mm) für gebrochene Gurtrohre: seitlich aufclipsen, mit Sekundenkleber fixieren. Liegend drucken, Schlitz oben | 16 × 52 × 5,3 |
+| `cable_clips.stl` | 6 einfache und 4 doppelte Kabelclips: auf ein Gurtrohr drücken (lassen sich drehen), Kabel seitlich einclipsen. Für Kabel Ø 3,4–4,0 mm (`CABLE_D` im Generator). Liegend drucken, wie sie sind | 44 × 37 × 5 |
 | `truss_base.stl` | Bodenplatte mit 4 Schraublöchern Ø 3,6 | 70 × 70 × 13 |
 | `spot_can.stl` | PAR-Gehäuse, Front unten, innen Auflage für eine Streuscheibe Ø 27 | Ø 30 × 30 |
 | `spot_ledplate.stl` | LED-Platte, sitzt zwischen Dose und Kappe: vorn Steckring in die Dose, hinten Nut für die Kappe und 3 Mulden für runde WS2812-Platinen Ø 10 | Ø 31 × 5 |
