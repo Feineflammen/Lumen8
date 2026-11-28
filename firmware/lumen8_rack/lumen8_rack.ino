@@ -1,51 +1,43 @@
 /*
-  Lumen 8 · Rack mit WLAN · Version 4
+  Lumen 8 · Rack-Firmware · Version 5
   ===================================
-  Neu in Version 4: Die LED-Signale erzeugt jetzt die RMT-Hardware im ESP32, nicht mehr die Software.
-  Grund: Sobald das WLAN funkt, stört es das Software-Timing, und die LEDs bekommen falsche Bits.
-  Die RMT-Hardware erzeugt das Timing selbst, das WLAN kommt nicht mehr dazwischen.
-  Braucht den esp32-Core ab Version 3 (Werkzeuge → Board → Boardverwalter → esp32 von Espressif).
-  Neu in Version 3: Der Bericht kommt alle 5 Sekunden im Seriellen Monitor, ohne RESET-Knopf.
-  (Solange Lumen per USB Lichtdaten schickt, schweigt er, damit nichts ruckelt.)
-  Neu: schreibt beim Start in den Seriellen Monitor (115200), was er gerade tut, und warum er zuletzt neu gestartet ist.
-  Neu: WLAN-Sendeleistung reduziert (bekanntes Problem bei Super-Mini-Boards mit kleiner Antenne).
-  Der ESP32-S3 im Rack macht sein eigenes WLAN auf und hat Lumen 8 an Bord:
-    1. Mit dem Handy, Tablet oder PC ins WLAN "Lumen8-Rack" gehen (Passwort: lumen8rack)
-    2. Im Browser http://192.168.4.1 öffnen (oft geht auch http://lumen8.local)
-    3. Lumen ist gleich auf "WLAN · Lumen8-Rack" eingestellt: ⚡ ECHTES LICHT → VERBINDEN → SCHARF
-  USB geht weiterhin wie bisher (am PC "Enttec DMX USB Pro", am Handy "WebUSB").
+  Der ESP32-S3 im Rack hat Lumen 8 an Bord, steuert die WS2812-Pixel der Puppenbühne und spricht WLAN und USB.
 
-  Pixel-Controller wie gehabt: LED 1 = Kanal 1–3 (R, G, B), LED 2 = Kanal 4–6 … bis LED 170.
-  Was dranhängt, legst du nur im PATCH von Lumen fest.
+  WLAN
+    • Ohne Einstellungen: eigenes WLAN „Lumen8-Rack“ (Passwort lumen8rack), Lumen unter http://192.168.4.1
+    • Mit Heim-WLAN (einstellen unter http://192.168.4.1/setup oder in Lumen: ⚡ ECHTES LICHT → RACK-EINSTELLUNGEN):
+      Das Rack wählt sich beim Start ins Heim-WLAN ein und schaltet das eigene WLAN ab.
+      Lumen dann unter http://lumen8.local oder unter der IP, die die Einstellungsseite bzw. dein Router anzeigt.
+    • Ist das Heim-WLAN 30 Sekunden weg, geht das eigene WLAN „Lumen8-Rack“ wieder an.
+      Alle 2 Minuten (wenn niemand im Rack-WLAN ist) versucht es das Heim-WLAN erneut.
+  Der Demo-Song ist nicht auf dem Rack (zu groß). Lumen lädt ihn nach Rückfrage aus dem Internet.
 
-  Arduino-IDE (Werkzeuge):
-    Board:             "ESP32S3 Dev Module"
-    USB CDC On Boot:   "Enabled"
-    Flash Size:        "4MB (32Mb)"
-    Partition Scheme:  "Huge APP (3MB No OTA/1MB SPIFFS)"   ← NEU und wichtig, sonst passt Lumen nicht rein
-  Bibliothek (Bibliotheksverwalter): "WebSockets" von Markus Sattler
-  lumen8_page.h (Lumen 8, komprimiert) wird automatisch erzeugt: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h
-  Fertige Firmware ohne Arduino-IDE: siehe Releases im GitHub-Repo (baut GitHub Actions bei jeder Änderung).
+  USB geht weiterhin (am PC „Enttec DMX USB Pro“, am Handy „WebUSB“).
+
+  Pixel: LED 1 = Kanal 1–3 (R, G, B), LED 2 = Kanal 4–6 … bis LED 170. Was dranhängt, legst du im PATCH von Lumen fest.
+  Die LED-Signale erzeugt die RMT-Hardware des ESP32, damit das WLAN das Timing nicht stört.
+
+  Fertige Firmware: GitHub-Repo Feineflammen/Lumen8 → Releases (baut GitHub Actions automatisch).
+  Selbst bauen (Arduino-IDE, esp32-Core ab 3.x): Board „ESP32S3 Dev Module“, USB CDC On Boot „Enabled“, Flash Size „4MB“,
+    Partition Scheme „Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)“, Bibliothek „WebSockets“ von Markus Sattler.
+    Vorher: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h --ohne-song
 
   Verdrahtung:
-    GPIO6 → 330 Ohm → Din der ersten LED (WS2812-Datenbus), GND gemeinsam.
-    GPIO7 → 330 Ohm → 3-mm-LED „DATA“ (langes Bein) → kurzes Bein an GND
-    GPIO5 → 330 Ohm → 3-mm-LED „WLAN“ (langes Bein) → kurzes Bein an GND
+    GPIO6 → 330 Ohm → Din der ersten WS2812, GND gemeinsam
+    GPIO7 → Vorwiderstand → 3-mm-LED „DATA“ → GND
+    GPIO5 → Vorwiderstand → 3-mm-LED „WLAN“ → GND
 
   LEDs vorne im Rack:
-    DATA (GPIO7):  flackert schnell = Lichtdaten kommen an (WLAN oder USB), blinkt langsam = keine Daten
-    WLAN (GPIO5):  leuchtet = mindestens ein Gerät ist im Rack-WLAN, blitzt alle 2 s kurz = WLAN wartet
+    DATA:  flackert schnell = Lichtdaten kommen an (WLAN oder USB), blinkt langsam = keine Daten
+    WLAN:  leuchtet = im Heim-WLAN oder ein Gerät im Rack-WLAN · blitzt alle 2 s = Rack-WLAN wartet · blinkt schnell = verbindet gerade
+  Status-LED auf dem Board (GPIO48): rot blinkend = keine Daten, gelb = nur Nullen, grün = Daten mit Werten.
 
-  Status-LED auf dem Board (GPIO48):
-    ROT blinkt  = keine Daten (weder WLAN noch USB)
-    GELB        = Daten kommen an, aber alles 0 (Ausgang in Lumen gesichert?)
-    GRÜN        = Daten mit Werten kommen an
-
-  Ungetestet auf echter Hardware. LED-Teil und USB-Empfang sind unverändert aus lumen8_pixel_controller.
+  Mit KI erstellt. Ungetestet auf echter Hardware, bis du es ausprobiert hast.
 */
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <Preferences.h>
 #include <esp_system.h>
 #include <WebServer.h>
 #include <ESPmDNS.h>
@@ -228,6 +220,11 @@ static void showStatus(uint32_t now) {
 WebServer        http(80);
 WebSocketsServer ws(81);
 DNSServer        dns;
+Preferences      prefs;
+
+static String   homeSsid, homePass;        // Heim-WLAN (leer = keins eingestellt)
+static bool     apOn = false;               // eigenes WLAN „Lumen8-Rack“ an?
+static uint32_t lastStaOkMs = 0, staSinceMs = 0, lastStaTryMs = 0;
 
 static void onWs(uint8_t client, WStype_t type, uint8_t* data, size_t length) {
   if (type == WStype_BIN && length > 0) { applyDmx(data, length); wsFrames++; }   // 512 Bytes = Kanal 1–512
@@ -255,24 +252,127 @@ static const char* resetReason() {
   }
 }
 
-static void setupWifi() {
-  logLine("WLAN: starte Access Point ...");
-  WiFi.mode(WIFI_AP);
-  if (WIFI_LOW_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+static bool staUp() { return homeSsid.length() && WiFi.status() == WL_CONNECTED; }
+
+static String htmlEscape(const String& in) {
+  String o; o.reserve(in.length() + 8);
+  for (char c : in) { if (c == '<') o += "&lt;"; else if (c == '>') o += "&gt;"; else if (c == '&') o += "&amp;"; else if (c == '"') o += "&quot;"; else o += c; }
+  return o;
+}
+
+static void startAp() {
+  if (apOn) return;
+  WiFi.mode(homeSsid.length() ? WIFI_AP_STA : WIFI_AP);
   WiFi.softAPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
-  bool ok = WiFi.softAP(AP_SSID, AP_PASS, 6, 0, 4);   // Kanal 6, sichtbar, max. 4 Geräte
-  apOk = ok;
+  apOk = WiFi.softAP(AP_SSID, AP_PASS, 6, 0, 4);
   if (WIFI_LOW_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
-  logLine(ok ? "WLAN: Access Point \"Lumen8-Rack\" läuft, Adresse http://192.168.4.1" : "WLAN: FEHLER, Access Point konnte nicht starten");
-  WiFi.setSleep(false);                          // kein Stromsparen: sonst ruckelt das Licht
   dns.start(53, "*", WiFi.softAPIP());           // jeder Name führt zum Rack
+  WiFi.setAutoReconnect(false);                  // Heim-WLAN nur alle 2 Minuten versuchen, sonst stört die Suche das Rack-WLAN
+  apOn = true;
+  logLine(apOk ? "WLAN: eigenes WLAN \"Lumen8-Rack\" an, http://192.168.4.1" : "WLAN: FEHLER, eigenes WLAN startet nicht");
+}
+
+static void stopAp() {
+  if (!apOn) return;
+  dns.stop();
+  WiFi.softAPdisconnect(true);
+  WiFi.mode(WIFI_STA);
+  if (WIFI_LOW_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  WiFi.setAutoReconnect(true);
+  apOn = false;
+  logLine("WLAN: im Heim-WLAN, eigenes WLAN aus");
+}
+
+static void tryHome() {
+  WiFi.begin(homeSsid.c_str(), homePass.c_str());
+  if (WIFI_LOW_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+  lastStaTryMs = millis();
+}
+
+// Einstellungsseite (Heim-WLAN)
+static void sendSetup(const char* msg = nullptr) {
+  String ip = staUp() ? WiFi.localIP().toString() : String("–");
+  String p;
+  p.reserve(2600);
+  p += F("<!DOCTYPE html><html lang='de'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
+         "<title>Lumen8-Rack · Einstellungen</title><style>body{font-family:system-ui,sans-serif;background:#0b1117;color:#dfe6ec;max-width:520px;margin:24px auto;padding:0 16px}"
+         "h1{color:#dcf97b;font-size:1.3em}label{display:block;margin:14px 0 4px}input{width:100%;box-sizing:border-box;padding:10px;border-radius:8px;border:1px solid #33414c;background:#121b22;color:#fff;font-size:1em}"
+         "button,a.b{display:inline-block;margin:16px 8px 0 0;padding:10px 16px;border-radius:8px;border:0;background:#dcf97b;color:#0b1117;font-weight:700;text-decoration:none;font-size:1em}"
+         ".g{background:#33414c;color:#dfe6ec}.box{background:#121b22;border:1px solid #33414c;border-radius:10px;padding:12px;margin:12px 0}.m{color:#dcf97b}</style></head><body>"
+         "<h1>⚙ Lumen8-Rack · Einstellungen</h1>");
+  if (msg) { p += F("<div class='box m'>"); p += msg; p += F("</div>"); }
+  p += F("<div class='box'>Heim-WLAN: <b>");
+  p += homeSsid.length() ? htmlEscape(homeSsid) : String("nicht eingestellt");
+  p += F("</b><br>Status: <b>");
+  p += staUp() ? String("verbunden · IP ") + ip : (homeSsid.length() ? String("nicht verbunden") : String("–"));
+  p += F("</b><br>Eigenes WLAN „Lumen8-Rack“: <b>");
+  p += apOn ? F("an") : F("aus");
+  p += F("</b><br>Im Heim-WLAN erreichst du Lumen unter <b>http://lumen8.local</b>");
+  if (staUp()) { p += F(" oder <b>http://"); p += ip; p += F("</b>"); }
+  p += F("</div><form method='post' action='/setup'><label>WLAN-Name (SSID)</label><input name='ssid' maxlength='32' value='");
+  p += htmlEscape(homeSsid);
+  p += F("'><label>Passwort</label><input name='pass' type='password' maxlength='63' placeholder='leer lassen = unverändert'>"
+         "<button type='submit'>Speichern &amp; neu starten</button></form>"
+         "<form method='post' action='/setup'><input type='hidden' name='forget' value='1'><button class='g' type='submit'>Heim-WLAN vergessen</button></form>"
+         "<a class='b g' href='/'>← zurück zu Lumen</a><p style='color:#7e91a0;font-size:.85em;margin-top:24px'>"
+         "Nach dem Neustart wählt sich das Rack ins Heim-WLAN ein. Klappt das nicht, ist nach ca. 30 s wieder das WLAN „Lumen8-Rack“ da.</p></body></html>");
+  http.send(200, "text/html; charset=utf-8", p);
+}
+
+static void handleSetupPost() {
+  if (http.hasArg("forget")) {
+    prefs.remove("ssid"); prefs.remove("pass");
+    sendSetup("Heim-WLAN gelöscht. Das Rack startet neu und macht wieder sein eigenes WLAN „Lumen8-Rack“ auf.");
+  } else {
+    String ssid = http.arg("ssid"); ssid.trim();
+    if (!ssid.length()) { sendSetup("Bitte einen WLAN-Namen eingeben."); return; }
+    prefs.putString("ssid", ssid);
+    if (http.arg("pass").length() || ssid != homeSsid) prefs.putString("pass", http.arg("pass"));
+    sendSetup("Gespeichert. Das Rack startet neu und wählt sich ins Heim-WLAN ein. Danach: http://lumen8.local oder die IP aus deinem Router.");
+  }
+  delay(800);
+  ESP.restart();
+}
+
+static void setupWifi() {
+  prefs.begin("lumen8", false);
+  homeSsid = prefs.getString("ssid", "");
+  homePass = prefs.getString("pass", "");
+  WiFi.persistent(false);
+  WiFi.setSleep(false);                          // kein Stromsparen: sonst ruckelt das Licht
+  WiFi.setHostname(HOSTNAME);
+
+  if (homeSsid.length()) {
+    logLine("WLAN: verbinde mit dem Heim-WLAN ...");
+    WiFi.mode(WIFI_STA);
+    if (WIFI_LOW_POWER) WiFi.setTxPower(WIFI_POWER_8_5dBm);
+    tryHome();
+    uint32_t t0 = millis();
+    while (WiFi.status() != WL_CONNECTED && millis() - t0 < 12000) {
+      if (WLAN_LED_PIN >= 0) digitalWrite(WLAN_LED_PIN, (millis() / 100) % 2);
+      delay(50);
+    }
+  }
+  if (staUp()) {
+    lastStaOkMs = staSinceMs = millis();
+    Serial.print("[Lumen8-Rack] WLAN: im Heim-WLAN, IP "); Serial.println(WiFi.localIP());
+  } else {
+    if (homeSsid.length()) logLine("WLAN: Heim-WLAN nicht erreichbar");
+    startAp();
+  }
   MDNS.begin(HOSTNAME);
   MDNS.addService("http", "tcp", 80);
 
   http.on("/", sendLumen);
-  http.on("/api/info", []() { http.send(200, "application/json", "{\"lumen8rack\":true,\"version\":1}"); });
+  http.on("/setup", HTTP_GET, []() { sendSetup(); });
+  http.on("/setup", HTTP_POST, handleSetupPost);
+  http.on("/api/info", []() {
+    String j = String("{\"lumen8rack\":true,\"version\":5,\"mode\":\"") + (staUp() ? "heim" : "ap") + "\",\"ip\":\"" +
+               (staUp() ? WiFi.localIP().toString() : String("192.168.4.1")) + "\"}";
+    http.send(200, "application/json", j);
+  });
   http.onNotFound([]() {                          // alles andere (auch Handy-Prüfseiten) → Lumen
-    http.sendHeader("Location", "http://192.168.4.1/", true);
+    http.sendHeader("Location", apOn && !staUp() ? "http://192.168.4.1/" : "/", true);
     http.send(302, "text/plain", "");
   });
   http.begin();
@@ -281,23 +381,42 @@ static void setupWifi() {
   logLine("Webserver (Port 80) und WebSocket (Port 81) laufen. Fertig.");
 }
 
+// Heim-WLAN überwachen: eigenes WLAN an, wenn das Heim-WLAN weg ist, und wieder aus, wenn es zurück ist
+static void manageWifi(uint32_t now) {
+  static uint32_t last = 0;
+  if (now - last < 1000) return;
+  last = now;
+  if (!homeSsid.length()) return;                 // kein Heim-WLAN eingestellt: eigenes WLAN bleibt an
+  if (staUp()) {
+    if (!lastStaOkMs || now - lastStaOkMs > 2000) staSinceMs = now;
+    lastStaOkMs = now;
+    if (apOn && WiFi.softAPgetStationNum() == 0 && now - staSinceMs > 10000) stopAp();
+  } else {
+    if (!apOn && now - lastStaOkMs > 30000) { logLine("WLAN: Heim-WLAN seit 30 s weg"); startAp(); }
+    // Heim-WLAN erneut versuchen, aber nur, wenn gerade niemand im Rack-WLAN ist (der Versuch kann es kurz stören)
+    if (apOn && WiFi.softAPgetStationNum() == 0 && now - lastStaTryMs > 120000) tryHome();
+  }
+}
+
 static void report(uint32_t now) {
   static uint32_t last = 0;
   if (now - last < 5000) return;
   last = now;
   if (lastUsbFrameMs && now - lastUsbFrameMs < 5000) return;     // Lumen schickt per USB: nicht dazwischenfunken
-  Serial.printf("[Lumen8-Rack] Version 4 · läuft seit %lu s · letzter Neustart: %s\n", (unsigned long)(now / 1000), resetReason());
-  Serial.printf("[Lumen8-Rack] WLAN \"%s\": %s · Sendeleistung %d (x0,25 dBm) · Kanal %d · Geräte im WLAN: %d\n",
-                AP_SSID, apOk ? "läuft" : "FEHLER", (int)WiFi.getTxPower(), (int)WiFi.channel(), (int)WiFi.softAPgetStationNum());
+  Serial.printf("[Lumen8-Rack] Version 5 · läuft seit %lu s · letzter Neustart: %s\n", (unsigned long)(now / 1000), resetReason());
+  if (staUp()) Serial.printf("[Lumen8-Rack] Heim-WLAN \"%s\": verbunden, IP %s, Signal %d dBm\n", homeSsid.c_str(), WiFi.localIP().toString().c_str(), (int)WiFi.RSSI());
+  else if (homeSsid.length()) Serial.printf("[Lumen8-Rack] Heim-WLAN \"%s\": nicht verbunden\n", homeSsid.c_str());
+  Serial.printf("[Lumen8-Rack] Eigenes WLAN \"%s\": %s · Geräte darin: %d\n", AP_SSID, apOn ? (apOk ? "an" : "FEHLER") : "aus", apOn ? (int)WiFi.softAPgetStationNum() : 0);
   Serial.printf("[Lumen8-Rack] Lichtdaten: %lu per WLAN, %lu per USB · benutzte LEDs: %u\n", (unsigned long)wsFrames, (unsigned long)usbFrames, usedPixels);
 }
 
 static void showWlanLed(uint32_t now) {
   if (WLAN_LED_PIN < 0) return;
-  static uint32_t last = 0;
-  static bool someone = false;
-  if (now - last > 500) { last = now; someone = WiFi.softAPgetStationNum() > 0; }
-  digitalWrite(WLAN_LED_PIN, someone ? HIGH : ((now % 2000) < 80 ? HIGH : LOW));   // an = Gerät verbunden, Aufblitzen = WLAN wartet
+  bool on;
+  if (staUp() || (apOn && WiFi.softAPgetStationNum() > 0)) on = true;                 // im Heim-WLAN oder Gerät im Rack-WLAN
+  else if (homeSsid.length() && !apOn) on = (now / 100) % 2;                           // verbindet gerade
+  else on = (now % 2000) < 80;                                                         // Rack-WLAN wartet
+  digitalWrite(WLAN_LED_PIN, on ? HIGH : LOW);
 }
 
 static void showDataLed(uint32_t now) {
@@ -314,7 +433,7 @@ void setup() {
 #endif
   Serial.begin(115200);                  // USB, die Baudrate ist hier egal
   delay(1500);                           // Zeit, damit der Serielle Monitor nach dem Neustart wieder da ist
-  logLine("Start · Version 4");
+  logLine("Start · Version 5");
   Serial.print("[Lumen8-Rack] Letzter Neustart: "); Serial.println(resetReason());
   memset(dmx, 0, sizeof(dmx));
   for (int i = 0; i < 256; i++) gammaLut[i] = gamma8(i);
@@ -328,7 +447,7 @@ void setup() {
 }
 
 void loop() {
-  dns.processNextRequest();
+  if (apOn) dns.processNextRequest();
   http.handleClient();
   ws.loop();
   readUsb();
@@ -347,5 +466,6 @@ void loop() {
   showStatus(now);
   showDataLed(now);
   showWlanLed(now);
+  manageWifi(now);
   report(now);
 }

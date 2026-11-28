@@ -1,9 +1,15 @@
 """Packt Lumen 8 (HTML) gzip-komprimiert in eine C-Header-Datei für die Rack-Firmware.
-Aufruf: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h"""
-import gzip, sys
+Aufruf: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h [--ohne-song]
+--ohne-song: Der eingebettete Demo-Song (~840 KB) wird entfernt. Lumen lädt ihn dann nach Rückfrage aus dem Internet."""
+import gzip, re, sys
 
-src, dst = sys.argv[1], sys.argv[2]
-raw = open(src, 'rb').read()
+args = [a for a in sys.argv[1:] if not a.startswith('--')]
+src, dst = args[0], args[1]
+html = open(src, encoding='utf-8').read()
+if '--ohne-song' in sys.argv:
+    html, n = re.subn(r"const demoMusicData='data:audio/mpeg;base64,[^']*'", "const demoMusicData=''", html)
+    assert n == 1, 'Demo-Song nicht gefunden'
+raw = html.encode('utf-8')
 gz = gzip.compress(raw, 9, mtime=0)
 rows = [','.join(str(b) for b in gz[i:i + 24]) for i in range(0, len(gz), 24)]
 with open(dst, 'w') as f:

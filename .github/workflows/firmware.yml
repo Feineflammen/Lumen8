@@ -38,12 +38,12 @@ jobs:
           arduino-cli core list
 
       - name: Lumen in die Firmware packen
-        run: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h
+        run: python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h --ohne-song
 
-      - name: Kompilieren (ESP32-S3, USB CDC On Boot, Huge APP, 4 MB)
+      - name: Kompilieren (ESP32-S3, USB CDC On Boot, 4 MB mit Platz für Updates)
         run: |
           arduino-cli compile \
-            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=huge_app,FlashSize=4M" \
+            --fqbn "esp32:esp32:esp32s3:CDCOnBoot=cdc,PartitionScheme=min_spiffs,FlashSize=4M" \
             --export-binaries --output-dir build \
             firmware/lumen8_rack
           ls -la build
@@ -88,3 +88,4 @@ jobs:
             **lumen8_rack_app.bin** ist nur die App (Adresse 0x10000), für Updates mit eigenem Werkzeug.
 
             Danach: WLAN „Lumen8-Rack“ (Passwort lumen8rack), im Browser http://192.168.4.1 öffnen.
+            Heim-WLAN einstellen: http://192.168.4.1/setup (oder in Lumen: ⚡ ECHTES LICHT → RACK-EINSTELLUNGEN).

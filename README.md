@@ -27,13 +27,17 @@ Jede Änderung an `app/`, `firmware/` oder `tools/` baut GitHub Actions automati
 2. Im Browser **http://192.168.4.1** öffnen.
 3. ⚡ ECHTES LICHT → VERBINDEN → SCHARF.
 
+**Heim-WLAN:** Unter http://192.168.4.1/setup (oder in Lumen: ⚡ ECHTES LICHT → ⚙ RACK-EINSTELLUNGEN) WLAN-Name und Passwort eintragen. Das Rack wählt sich dann beim Start ins Heim-WLAN ein und schaltet sein eigenes WLAN ab. Lumen findest du dann unter http://lumen8.local oder unter der IP, die die Einstellungsseite und dein Router anzeigen. Ist das Heim-WLAN 30 Sekunden weg, geht „Lumen8-Rack“ wieder an.
+
+Der Demo-Song passt nicht auf das Rack. Lumen fragt nach und lädt ihn bei Bedarf aus diesem Repo (`app/nightdrive.mp3`).
+
 Pixel: LED 1 = Kanal 1–3 (R, G, B), LED 2 = Kanal 4–6 … bis LED 170. Was angeschlossen ist, legst du im PATCH von Lumen fest.
 
 Pins: GPIO6 → 330 Ω → Din der ersten WS2812 · GPIO7 DATA-LED · GPIO5 WLAN-LED · GPIO48 Status-LED auf dem Board.
 
 ## Selbst kompilieren (Arduino-IDE)
 
-Board „ESP32S3 Dev Module“, USB CDC On Boot „Enabled“, Flash Size „4MB“, Partition Scheme „Huge APP (3MB No OTA/1MB SPIFFS)“, Bibliothek „WebSockets“ von Markus Sattler. Vorher `python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h` ausführen.
+Board „ESP32S3 Dev Module“, USB CDC On Boot „Enabled“, Flash Size „4MB“, Partition Scheme „Minimal SPIFFS (1.9MB APP with OTA/190KB SPIFFS)“, Bibliothek „WebSockets“ von Markus Sattler. Vorher `python3 tools/make_page_h.py app/lumen8.html firmware/lumen8_rack/lumen8_page.h --ohne-song` ausführen.
 
 ## 3D-Teile
 
