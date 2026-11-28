@@ -29,6 +29,12 @@ Jede Änderung an `app/`, `firmware/` oder `tools/` baut GitHub Actions automati
 
 **Heim-WLAN:** Unter http://192.168.4.1/setup (oder in Lumen: ⚡ ECHTES LICHT → ⚙ RACK-EINSTELLUNGEN) WLAN-Name und Passwort eintragen. Das Rack wählt sich dann beim Start ins Heim-WLAN ein und schaltet sein eigenes WLAN ab. Lumen findest du dann unter http://lumen8.local oder unter der IP, die die Einstellungsseite und dein Router anzeigen. Ist das Heim-WLAN 30 Sekunden weg, geht „Lumen8-Rack“ wieder an.
 
+**Updates:** Hängt das Rack im Heim-WLAN, sucht es beim Start und dann täglich auf GitHub nach neuer Firmware. Lumen zeigt dann „Rack-Update verfügbar“ mit **INSTALLIEREN** und **SPÄTER**. Installiert wird nur auf Knopfdruck. Ohne Internet: auf der Einstellungsseite `lumen8_rack_app.bin` hochladen.
+
+**Pult:** Unter der Bühne lässt sich zwischen **PROFI-PULT** und **DMX-192 · EINSTEIGER** umschalten (das typische 30-€-Pult mit 12 Scannern, 8 Fadern, Szenen, Bänken und Chases). Auf dem Handy hochkant liegt das DMX-192 quer, so wie auf dem Tisch. Dazu gibt es die Lernstufe „Kleine Pulte“.
+
+**Puppen-Pixel:** Vom Rack geladen ist der Puppen-Patch voreingestellt: MH 01–08 als Puppen-PARs mit Dimmer + RGB (4 Kanäle) auf den Adressen 1, 17, 33 … Lumen rechnet das für das Rack in die einzelnen LEDs um (Spalte „LEDs am Rack“ im PATCH).
+
 Der Demo-Song passt nicht auf das Rack. Lumen fragt nach und lädt ihn bei Bedarf aus diesem Repo (`app/nightdrive.mp3`).
 
 Pixel: LED 1 = Kanal 1–3 (R, G, B), LED 2 = Kanal 4–6 … bis LED 170. Was angeschlossen ist, legst du im PATCH von Lumen fest.

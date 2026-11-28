@@ -408,6 +408,37 @@ main{padding:13px 0 25px}
 .demo-actions{display:grid;grid-template-columns:auto auto auto;gap:6px;min-width:0;align-items:center}
 .demo-actions .btn{height:36px;min-height:0;font-size:10px;padding:8px 12px}
 .demo-actions #demoStatus,.demo-actions .demo-small{display:none}
+
+
+.desk-switch{display:flex;gap:6px;align-items:center;margin:9px 0 0;font:700 11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#7e91a0;flex-wrap:wrap}
+.desk-switch button{background:#121b22;border:1px solid #33414c;color:#cfd8de;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+.desk-switch button.active{background:#dcf97b;color:#0b1117;border-color:#dcf97b}
+#d192Wrap{position:relative;margin-top:9px;overflow:hidden}#d192Wrap[hidden]{display:none}
+#d192Rot{position:absolute;left:0;top:0}
+.d192{width:max-content;box-sizing:border-box;padding:12px 16px 10px;background:linear-gradient(180deg,#2a2d31,#141618);border:1px solid #42474d;border-radius:12px;box-shadow:inset 0 1px #ffffff18,inset 0 -8px 16px #0006,0 10px 24px #0008;color:#d9dde1;font-family:Arial,Helvetica,sans-serif;display:grid;grid-template-columns:250px max-content 300px;gap:6px 16px;user-select:none;-webkit-user-select:none}
+.d192-brand{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid #3a3f44;padding-bottom:6px}
+.d192-brand b{font:italic 900 22px/1 Arial,sans-serif;letter-spacing:.04em;color:#f2f4f5}.d192-brand span{font-size:10px;letter-spacing:.14em;color:#9aa3aa}
+.d192-lbl{font-size:10px;letter-spacing:.16em;color:#aab3ba;margin:4px 0 6px;font-weight:700}
+.d192-scgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.d192-chgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.d192-btn{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:40px;padding:4px 2px;border:1px solid #0c0d0e;border-radius:6px;background:linear-gradient(180deg,#4a4f55,#2a2e33);box-shadow:inset 0 1px #ffffff26,0 2px 0 #0a0b0c;color:#e8ecef;font:700 10px/1.1 Arial,sans-serif;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+.d192-btn:active{transform:translateY(1px);box-shadow:inset 0 1px #ffffff1a}
+.d192-btn i{width:7px;height:7px;border-radius:50%;background:#3a1010;box-shadow:inset 0 1px 1px #000}
+.d192-btn.on i{background:#ff3b30;box-shadow:0 0 6px #ff3b30}.d192-btn.has:not(.on) i{background:#7a5a10}
+.d192-btn.blink i{animation:d192blink .5s steps(1) infinite}.d192-btn.beat i{background:#dcf97b;box-shadow:0 0 8px #dcf97b}
+@keyframes d192blink{50%{background:#3a1010;box-shadow:none}}
+.d192-faders{display:grid;grid-template-columns:repeat(8,48px);gap:8px}
+.d192-strip{display:flex;flex-direction:column;align-items:center;gap:6px;background:#0f1113;border:1px solid #2c3035;border-radius:8px;padding:6px 3px}
+.d192-chn{font:700 12px/1 Arial,sans-serif;color:#e8ecef}.d192-chn small{color:#8d969d;font-size:10px}
+.d192-fader{writing-mode:vertical-lr;direction:rtl;width:30px;height:150px;margin:0;accent-color:#c9ced3;touch-action:none;cursor:pointer}
+.d192-small{height:104px}
+.d192-scene{width:100%;min-height:36px;font-size:9px}
+.d192-display{background:#120404;border:2px solid #050101;border-radius:6px;box-shadow:inset 0 0 12px #000;padding:6px 10px;text-align:right}
+.d192-display b{font:700 34px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#ff3b30;text-shadow:0 0 8px #ff3b3099}
+.d192-rgrid{display:grid;grid-template-columns:1fr 46px 46px;gap:8px;margin-top:8px}
+.d192-fngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.d192-fnb{min-height:38px;font-size:9px}
+.d192-sl{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:.08em;color:#aab3ba;text-align:center}.d192-sl small{font-size:9px;color:#dcf97b;white-space:nowrap}
+.d192-help{grid-column:1/-1;min-height:16px;font:12px/1.35 system-ui,sans-serif;color:#dcf97b;border-top:1px solid #3a3f44;padding-top:6px}
+
 .physical-console{position:relative;border:1px solid #455663;border-bottom:5px solid #22313e;border-radius:17px;background:linear-gradient(135deg,#17252c 0%,#0c131b 62%,#1d282e 100%);padding:11px;box-shadow:0 26px 50px #0009,0 0 0 3px #070b10,inset 0 1px #71818c47}
 .physical-console:before,.physical-console:after{content:"";position:absolute;bottom:10px;width:13px;height:20px;background:repeating-linear-gradient(90deg,#131e26 0 3px,#3e4b53 3px 4px);border-radius:3px;opacity:.7;z-index:0}
 .physical-console:before{left:0}.physical-console:after{right:0}
@@ -891,7 +922,7 @@ main{padding:13px 0 25px}
 <div aria-hidden="true" class="brand-icon"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" viewbox="0 0 24 24"><path d="M4 20V8M10 20V3M16 20V10M22 20V6"></path><path d="M2 13h4M8 8h4M14 15h4M20 11h3"></path></svg></div>
 <div><div class="wordmark">LUMEN 8</div><div class="brand-meta">CONSOLE EDITION / VIRTUAL DESK</div></div>
 <div class="vdiv"></div>
-<div class="show-title"><div class="show-name">DEMO VENUE / SHOW 01</div><div class="show-caption">Nightdrive Demo · Lumen 8 · Version 1.2.0</div></div>
+<div class="show-title"><div class="show-name">DEMO VENUE / SHOW 01</div><div class="show-caption">Nightdrive Demo · Lumen 8 · Version 1.3.0</div></div>
 <div class="top-actions">
 <span class="online" id="onlinePill">SIMULATION ONLINE</span>
 <button class="btn demo-top" id="demoBtn" title="Komplette Demo-Show mit Musik starten">▶ DEMO</button>
@@ -951,7 +982,7 @@ main{padding:13px 0 25px}
 </div>
 </div>
 </div>
-</section></div><div class="console-control-surface"><div class="control-surface-head"><div class="panel-select-title">LUMEN <b>COMMAND SURFACE</b><span> / 08 CHANNELS + EFFECT BUS</span></div><div class="surface-meta">CONTROL · PLAYBACK · PROGRAM · FX · TIME</div></div><nav aria-label="Pult-Bereiche" class="console-nav" role="tablist">
+</section></div><div class="desk-switch" role="tablist" aria-label="Pult wählen"><span>PULT</span><button type="button" role="tab" data-desk="pro" class="active">PROFI-PULT</button><button type="button" role="tab" data-desk="d192">DMX-192 · EINSTEIGER</button></div><div id="d192Wrap" hidden><div id="d192Rot"><div class="d192" id="d192" aria-label="Virtuelles DMX-192-Pult"><div class="d192-brand"><b>DMX-192</b><span>12 SCANNERS · 16 CH · 192 CH DMX512 CONTROLLER</span></div><div class="d192-left"><div class="d192-lbl">SCANNERS</div><div class="d192-scgrid"><button type="button" class="d192-btn " data-d192sc="0" aria-label="Scanner 1"><i></i><span>1</span></button><button type="button" class="d192-btn " data-d192sc="1" aria-label="Scanner 2"><i></i><span>2</span></button><button type="button" class="d192-btn " data-d192sc="2" aria-label="Scanner 3"><i></i><span>3</span></button><button type="button" class="d192-btn " data-d192sc="3" aria-label="Scanner 4"><i></i><span>4</span></button><button type="button" class="d192-btn " data-d192sc="4" aria-label="Scanner 5"><i></i><span>5</span></button><button type="button" class="d192-btn " data-d192sc="5" aria-label="Scanner 6"><i></i><span>6</span></button><button type="button" class="d192-btn " data-d192sc="6" aria-label="Scanner 7"><i></i><span>7</span></button><button type="button" class="d192-btn " data-d192sc="7" aria-label="Scanner 8"><i></i><span>8</span></button><button type="button" class="d192-btn " data-d192sc="8" aria-label="Scanner 9"><i></i><span>9</span></button><button type="button" class="d192-btn " data-d192sc="9" aria-label="Scanner 10"><i></i><span>10</span></button><button type="button" class="d192-btn " data-d192sc="10" aria-label="Scanner 11"><i></i><span>11</span></button><button type="button" class="d192-btn " data-d192sc="11" aria-label="Scanner 12"><i></i><span>12</span></button></div><div class="d192-lbl" style="margin-top:12px">CHASE</div><div class="d192-chgrid"><button type="button" class="d192-btn d192-ch" data-d192chase="0" aria-label="Chase 1"><i></i><span>CHASE 1</span></button><button type="button" class="d192-btn d192-ch" data-d192chase="1" aria-label="Chase 2"><i></i><span>CHASE 2</span></button><button type="button" class="d192-btn d192-ch" data-d192chase="2" aria-label="Chase 3"><i></i><span>CHASE 3</span></button><button type="button" class="d192-btn d192-ch" data-d192chase="3" aria-label="Chase 4"><i></i><span>CHASE 4</span></button><button type="button" class="d192-btn d192-ch" data-d192chase="4" aria-label="Chase 5"><i></i><span>CHASE 5</span></button><button type="button" class="d192-btn d192-ch" data-d192chase="5" aria-label="Chase 6"><i></i><span>CHASE 6</span></button></div></div><div class="d192-mid"><div class="d192-lbl">CHANNEL / SCENES</div><div class="d192-faders"><div class="d192-strip"><span class="d192-chn">1<small>/9</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 1"><button type="button" class="d192-btn d192-scene" data-d192scene="0" aria-label="Szene 1"><i></i><span>SCENE 1</span></button></div><div class="d192-strip"><span class="d192-chn">2<small>/10</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 2"><button type="button" class="d192-btn d192-scene" data-d192scene="1" aria-label="Szene 2"><i></i><span>SCENE 2</span></button></div><div class="d192-strip"><span class="d192-chn">3<small>/11</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 3"><button type="button" class="d192-btn d192-scene" data-d192scene="2" aria-label="Szene 3"><i></i><span>SCENE 3</span></button></div><div class="d192-strip"><span class="d192-chn">4<small>/12</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 4"><button type="button" class="d192-btn d192-scene" data-d192scene="3" aria-label="Szene 4"><i></i><span>SCENE 4</span></button></div><div class="d192-strip"><span class="d192-chn">5<small>/13</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 5"><button type="button" class="d192-btn d192-scene" data-d192scene="4" aria-label="Szene 5"><i></i><span>SCENE 5</span></button></div><div class="d192-strip"><span class="d192-chn">6<small>/14</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 6"><button type="button" class="d192-btn d192-scene" data-d192scene="5" aria-label="Szene 6"><i></i><span>SCENE 6</span></button></div><div class="d192-strip"><span class="d192-chn">7<small>/15</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 7"><button type="button" class="d192-btn d192-scene" data-d192scene="6" aria-label="Szene 7"><i></i><span>SCENE 7</span></button></div><div class="d192-strip"><span class="d192-chn">8<small>/16</small></span><input class="d192-fader" type="range" min="0" max="255" value="0" aria-label="Fader 8"><button type="button" class="d192-btn d192-scene" data-d192scene="7" aria-label="Szene 8"><i></i><span>SCENE 8</span></button></div></div></div><div class="d192-right"><div class="d192-display"><b id="d192Disp">b01</b></div><div class="d192-rgrid"><div class="d192-fngrid"><button type="button" class="d192-btn d192-fnb" data-d192fn="prog"><i></i><span>PROGRAM</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="rec"><i></i><span>MIDI/REC</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="auto"><i></i><span>AUTO/DEL</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="music"><i></i><span>MUSIC/<br>BK COPY</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="up"><i></i><span>BANK ▲</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="down"><i></i><span>BANK ▼</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="tap"><i></i><span>TAP/<br>DISPLAY</span></button><button type="button" class="d192-btn d192-fnb" data-d192fn="blackout"><i></i><span>BLACK<br>OUT</span></button><button type="button" class="d192-btn d192-fnb d192-page" data-d192fn="page"><i></i><span>PAGE<br>A / B</span></button></div><div class="d192-sl"><span>SPEED</span><input id="d192Speed" class="d192-fader d192-small" type="range" min="0" max="255" value="128" aria-label="Speed"><small id="d192SpeedVal"></small></div><div class="d192-sl"><span>FADE<br>TIME</span><input id="d192Fade" class="d192-fader d192-small" type="range" min="0" max="255" value="0" aria-label="Fade Time"><small id="d192FadeVal"></small></div></div></div><div class="d192-help" id="d192DispSub"></div></div></div></div><div class="console-control-surface"><div class="control-surface-head"><div class="panel-select-title">LUMEN <b>COMMAND SURFACE</b><span> / 08 CHANNELS + EFFECT BUS</span></div><div class="surface-meta">CONTROL · PLAYBACK · PROGRAM · FX · TIME</div></div><nav aria-label="Pult-Bereiche" class="console-nav" role="tablist">
 <button aria-controls="desk-live" aria-selected="true" class="console-tab active" data-desk-tab="live" role="tab" type="button"><span class="tab-index">01</span><span>PLAYBACK</span><small>Fader · Cues</small></button>
 <button aria-controls="desk-program" aria-selected="false" class="console-tab" data-desk-tab="program" role="tab" type="button"><span class="tab-index">02</span><span>PROGRAMMER</span><small>Gruppen · Encoder</small></button>
 <button aria-controls="desk-fx" aria-selected="false" class="console-tab" data-desk-tab="fx" role="tab" type="button"><span class="tab-index">03</span><span>LIVE FX</span><small>Pyro · Laser · Nebel</small></button>
@@ -1163,7 +1194,7 @@ main{padding:13px 0 25px}
 </main>
 <input accept="application/json,.json" id="importFile" type="file"/>
 <div aria-live="polite" id="toast" role="status"></div>
-<dialog id="patchDialog"><div class="dialog-header"><h2>DMX Patch / Universum 01</h2><button class="tiny-btn" data-close="patchDialog">SCHLIESSEN ✕</button></div><div class="dialog-body"><p>Hier legst du fest, welches echte Gerät hinter MH 01–08 steckt: <b>Profil</b> = Kanalbelegung laut Handbuch, <b>Start-Adresse</b> = Adresse, die am Gerät eingestellt ist. Mit ⚡ ECHTES LICHT geht genau das an ein Interface.</p><div class="patch-tools"><button class="tiny-btn" id="patchAuto" type="button">AUTO-ADRESSEN (fortlaufend)</button><span>Eigene Profile: Kanäle der Reihe nach, z. B. <code>pan panfine tilt tiltfine dim shutter(255,64,95) r g b w zoom</code> · Festwerte mit <code>fix:255</code> · Pixel-Geräte mit <code>rgb*8</code> (8 LEDs)</span></div><div style="overflow:auto"><table class="patch-table"><thead><tr><th>FIXTURE</th><th>PROFIL</th><th>START</th><th>KANÄLE (LIVE, WIE AM KABEL)</th></tr></thead><tbody id="patchRows"></tbody></table></div><p style="margin-top:15px;font-size:11px">Kanalnamen: dim/dimfine Dimmer · r g b w Farbe · pan/panfine, tilt/tiltfine Position (16 Bit = Coarse + Fine) · strobe · zoom · gobo(open,dots,star) · shutter(offen,strobe-min,strobe-max) · fix:N fester Wert. Ohne dim-Kanal wird die Helligkeit in die Farbe eingerechnet. Grand Master und Blackout wirken auf den Ausgang.</p></div></dialog>
+<dialog id="patchDialog"><div class="dialog-header"><h2>DMX Patch / Universum 01</h2><button class="tiny-btn" data-close="patchDialog">SCHLIESSEN ✕</button></div><div class="dialog-body"><p>Hier legst du fest, welches echte Gerät hinter MH 01–08 steckt: <b>Profil</b> = Kanalbelegung laut Handbuch, <b>Start-Adresse</b> = Adresse, die am Gerät eingestellt ist. Mit ⚡ ECHTES LICHT geht genau das an ein Interface.</p><div class="patch-tools"><button class="tiny-btn" id="patchAuto" type="button">AUTO-ADRESSEN (fortlaufend)</button><span>Eigene Profile: Kanäle der Reihe nach, z. B. <code>pan panfine tilt tiltfine dim shutter(255,64,95) r g b w zoom</code> · Festwerte mit <code>fix:255</code> · Pixel-Geräte mit <code>rgb*8</code> (8 LEDs)</span></div><div style="overflow:auto"><table class="patch-table"><thead><tr><th>FIXTURE</th><th>PROFIL</th><th>START</th><th title="Wie viele LEDs dieses Geräts an der Datenleitung des Racks hängen (Reihenfolge = MH 01, MH 02 …). 0 = nicht am Rack.">LEDS AM RACK</th><th>KANÄLE (LIVE, WIE AM KABEL)</th></tr></thead><tbody id="patchRows"></tbody></table></div><p style="margin-top:15px;font-size:11px">Kanalnamen: dim/dimfine Dimmer · r g b w Farbe · pan/panfine, tilt/tiltfine Position (16 Bit = Coarse + Fine) · strobe · zoom · gobo(open,dots,star) · shutter(offen,strobe-min,strobe-max) · fix:N fester Wert. Ohne dim-Kanal wird die Helligkeit in die Farbe eingerechnet. Grand Master und Blackout wirken auf den Ausgang.</p></div></dialog>
 <dialog class="track-dialog" id="trackDialog"><div class="dialog-header"><h2>Tracking Sheet</h2><button class="tiny-btn" data-close="trackDialog">SCHLIESSEN ✕</button></div><div class="dialog-body"><p><b class="trk-move-t">Hell</b> = in diesem Cue fest gespeichert und geändert (▲▼). <b class="trk-block-t">Weiß</b> = fest gespeichert, gleicher Wert wie vorher. <b class="trk-track-t">↓ Gedimmt</b> = nicht gespeichert, läuft per Tracking vom vorherigen Cue weiter. Ändert ihr einen Wert mit ⟳ UPDATE, laufen alle ↓-Zellen darunter automatisch mit, bis ein Cue den Wert selbst speichert. Bei grandMA, ETC Eos und ChamSys ist Tracking der Standard.</p><div class="sheet-attrs" id="sheetAttrs"></div><div class="sheet-wrap"><table class="track-table" id="sheetTable"></table></div></div></dialog>
 <aside aria-label="Lernmodus" class="learn-drawer" hidden id="learnDrawer"><div class="learn-head"><div><b>🎓 LERNMODUS</b><small id="learnSub"></small></div><div class="learn-head-btns"><button class="tiny-btn" id="learnMin" title="Minimieren" type="button">–</button><button class="tiny-btn" id="learnClose" title="Schließen" type="button">✕</button></div></div><div class="learn-body" id="learnBody"></div></aside><button class="learn-pill" hidden id="learnPill" type="button">🎓 LERNEN</button>
 <section aria-label="DMX-Monitor" class="dmx-monitor" hidden id="dmxMonitor"><div class="dmx-head"><b>▤ DMX-MONITOR · UNIVERSE 01</b><span class="dmx-state" id="dmxState"></span><div class="dmx-modes"><button class="tiny-btn" data-dmxmode="fixtures" type="button">FIXTURES</button><button class="tiny-btn" data-dmxmode="raw" type="button">512 KANÄLE</button><button class="tiny-btn" id="dmxClose" type="button">✕</button></div></div><div class="dmx-body" id="dmxBody"></div><div class="dmx-legend">Jeder Moving Head belegt 8 Kanäle ab seiner Startadresse. Werte 0–255 nach Grand Master, Blackout, Executors und Effekten. Zeile antippen = Fixture wählen. Der Modus 512 KANÄLE zeigt genau das, was ein angeschlossenes Interface ausgibt (Profil aus PATCH / DMX). Grau markierte Kanäle sind von anderen Geräten belegt und werden nicht ausgegeben.</div></section>
@@ -1172,7 +1203,7 @@ main{padding:13px 0 25px}
 <dialog class="dmxout-dialog" id="dmxOutDialog"><div class="dialog-header"><h2>⚡ Echtes Licht · DMX-Ausgang</h2><button class="tiny-btn" data-close="dmxOutDialog">SCHLIESSEN ✕</button></div><div class="dialog-body">
 <div class="dmxout-warn"><b>Sicherheit zuerst.</b> Ab hier steuert LUMEN echte Geräte. Moving Heads können schnell fahren, helle Scheinwerfer und Strobes blenden. Erst ohne Publikum testen, niemand im Schwenkbereich. <b>Pyro, Laser, Nebel, Schnee, Schaum, Scanner, Flasher und Fluter werden nie ausgegeben</b>, nur MH 01–08 laut PATCH / DMX in Universe 1.</div>
 <p class="dmxout-support" id="dmxSupport"></p>
-<label class="dmxout-field">INTERFACE<select id="dmxKind"><option value="pro">USB · Enttec DMX USB Pro und kompatible (z. B. DMXKing ultraDMX)</option><option value="webusb">USB · ESP32 &amp; CDC über WebUSB (für Android)</option><option value="open">USB · Open DMX / FTDI-Kabel (experimentell, kann flackern)</option><option value="ws">WLAN · Lumen8-Rack (Lumen direkt vom Rack öffnen)</option><option value="bridge">Netzwerk · Art-Net über LUMEN-Bridge (Node.js)</option></select></label>
+<label class="dmxout-field">INTERFACE<select id="dmxKind"><option value="pro">USB · Enttec DMX USB Pro und kompatible (z. B. DMXKing ultraDMX)</option><option value="webusb">USB · ESP32 &amp; CDC über WebUSB (für Android)</option><option value="open">USB · Open DMX / FTDI-Kabel (experimentell, kann flackern)</option><option value="ws">WLAN · Lumen8-Rack (Lumen direkt vom Rack öffnen)</option><option value="bridge">Netzwerk · Art-Net über LUMEN-Bridge (Node.js)</option></select></label><label class="dmxout-field">AUSGABE-FORMAT<select id="dmxFormat"><option value="auto">Automatisch (Rack über WLAN = Puppen-Pixel, sonst DMX)</option><option value="dmx">DMX wie im Patch (echte Scheinwerfer, DMX-Interfaces)</option><option value="pixel">Puppen-Pixel fürs Rack (LED-Anzahl im Patch)</option></select></label>
 <div class="dmxout-bridge" id="dmxBridgeRow" hidden><label class="dmxout-field">BRIDGE-ADRESSE<input id="dmxBridgeUrl" spellcheck="false" type="text" value="http://127.0.0.1:9090"/></label><p>Browser können kein Art-Net senden. Die kleine Bridge auf deinem Computer übernimmt das: Skript laden, mit <code>node lumen-artnet-bridge.js 2.255.255.255 0</code> starten (Ziel-IP und Universe anpassen), dann hier verbinden.</p><button class="tiny-btn" id="dmxBridgeDl" type="button">⤓ BRIDGE-SKRIPT LADEN</button><p class="dmxout-credit">Art-Net™ Designed by and Copyright Artistic Licence Engineering Ltd</p></div>
 <div class="dmxout-actions"><button class="btn" id="dmxConnectBtn" type="button">🔌 VERBINDEN</button><button class="btn dmxout-arm" disabled id="dmxArmBtn" type="button">● AUSGANG SCHARF SCHALTEN</button></div>
 <div class="dmxout-actions"><button class="btn" disabled id="dmxTestBtn" type="button">💡 TEST · KANAL 1–4 VOLL (3 s)</button></div>
@@ -1182,7 +1213,7 @@ main{padding:13px 0 25px}
 </div></dialog>
 <dialog class="ai-notice" id="aiNotice"><div class="ai-notice-body"><div class="ai-notice-icon">🤖</div><h2>Kurz bevor's losgeht</h2><p class="ai-notice-lead">Dieses Programm wurde von einer KI gebaut. Also denk dran: <b>Da kann auch Bullshit drinstehen.</b></p><ul><li>Lektionen, Glossar und Quizantworten hat keine Fachkraft geprüft. Wenn dir was komisch vorkommt, frag lieber jemanden, der sich auskennt.</li><li>Bei Sicherheitsthemen wie Rigging, Strom, Pyro, Laser und Nebel zählen die echten Vorschriften und die Leute vor Ort, nicht LUMEN.</li><li>Wenn du echte Scheinwerfer anschließt, liegt die Verantwortung bei dir. Erst ohne Publikum testen.</li></ul><button class="btn btn-primary" id="aiNoticeOk" type="button">VERSTANDEN, LOS GEHT'S</button><button class="ai-notice-legal" id="aiNoticeLegal" type="button">Rechtliches, Marken &amp; Datenschutz</button></div></dialog>
 <dialog class="legal-dialog" id="legalDialog"><div class="dialog-header"><h2>Rechtliches &amp; Hinweise</h2><button class="tiny-btn" data-close="legalDialog">SCHLIESSEN ✕</button></div><div class="dialog-body legal-body">
-<p class="legal-version"><b>Lumen 8</b> · Console Edition · Version 1.2.0</p>
+<p class="legal-version"><b>Lumen 8</b> · Console Edition · Version 1.3.0</p>
 <section id="legalImpressum" hidden><h3>Impressum</h3><p id="legalImpressumText"></p></section>
 <section><h3>Was Lumen 8 ist</h3><p>Lumen 8 ist ein Lern- und Hobby-Werkzeug: ein virtuelles Lichtpult mit Simulation, Lernprogramm und optionalem DMX-Ausgang. Es ist kein Ersatz für ein professionelles Show-Pult mit Backup und keine Ausbildung oder Qualifikation.</p></section>
 <section><h3>Mit KI erstellt · ohne Gewähr</h3><p>Programm, Lektionen, Glossar und Quizfragen wurden mit Hilfe einer KI erstellt und nicht von Fachleuten geprüft. Sie können Fehler enthalten. Alle Angaben ohne Gewähr.</p></section>
@@ -1743,6 +1774,7 @@ main{padding:13px 0 25px}
   }
   // Was das Publikum sieht (DMX-Ausgang). Im Blind-Modus eingefroren, Executors laufen trotzdem weiter.
   function outputFixture(i,t){
+    if(deskMode==='d192')return d192Fixture(i);
     if(blind&&blindFrozen)return effectFixture(execMix(blindFrozen)[i],t);
     return applyHighlight([effectFixture(execMix(fixtures)[i],t)])[0];
   }
@@ -1862,6 +1894,8 @@ main{padding:13px 0 25px}
 
   // ---- Glossar ----
   const GLOSSARY=[
+    {id:'scanner192',term:'Scanner-Taste (DMX-192)',cat:'Kleine Pulte',text:'Bei einfachen Pulten wie dem DMX-192 steht jede der 12 Tasten für ein Gerät mit 16 Kanälen. Scanner 1 = DMX 1–16, Scanner 2 = 17–32, Scanner 3 = 33–48 usw. Die Geräte stellt man deshalb auf Adressen im 16er-Raster.',ma:'entspricht der Fixture-Auswahl',cs:'Head auswählen',avo:'Fixture auswählen',eos:'Kanal anwählen',lumen:'Pult DMX-192: Tasten SCANNERS 1–12. AUTO-ADRESSEN im PATCH vergibt dann 1, 17, 33 …'},
+    {id:'szene192',term:'Szene, Bank & Chase (DMX-192)',cat:'Kleine Pulte',text:'Eine Szene ist ein gespeicherter Stand aller 192 Kanäle. 8 Szenen bilden eine Bank, es gibt 30 Bänke. Ein Chase spielt Szenen nacheinander ab, per SPEED-Fader, TAP oder im Takt der Musik.',ma:'Cue / Sequence',cs:'Cue / Cue Stack',avo:'Cue / Chase',eos:'Cue / Cue List',lumen:'Pult DMX-192: PROGRAM halten, MIDI/REC + SCENE speichert, CHASE 1–6 spielt ab'},
     {id:'fixture',term:'Fixture',cat:'Grundlagen',text:'Ein einzelnes steuerbares Gerät, also ein Scheinwerfer, Scanner, Strobe oder eine Nebelmaschine. Jedes Fixture belegt im Patch eine feste Zahl an DMX-Kanälen.',ma:'Fixture',cs:'Head',avo:'Fixture',eos:'Channel (Kanalnummer)',lumen:'MH 01–08 in der Fixture Bank, dazu Scanner, Flasher und Fluter unter LIVE FX'},
     {id:'movinghead',term:'Moving Head · Spot / Wash',cat:'Grundlagen',text:'Ein Scheinwerfer mit motorisch bewegtem Kopf. Ein Spot macht einen harten Lichtkegel und kann Gobos projizieren, ein Wash macht weiches, breites Licht zum Einfärben.',ma:'gleich',cs:'gleich',avo:'gleich',eos:'gleich',lumen:'MH 01–06 sind Spots, MH 07–08 sind Washes am Boden'},
     {id:'attribut',term:'Attribut / Parameter',cat:'Grundlagen',text:'Eine einzelne Eigenschaft eines Fixtures, etwa Dimmer, Farbe, Pan, Tilt, Zoom, Gobo oder Strobe. Pulte sortieren Attribute in Gruppen wie Intensität, Position, Farbe und Beam.',ma:'Attribute (in Feature Groups)',cs:'Attribute',avo:'Attribute',eos:'Parameter',lumen:'02 / ATTRIBUTE CONTROL und die Encoder im Tab PROGRAMMER'},
@@ -2282,6 +2316,7 @@ main{padding:13px 0 25px}
 
   // ---- Stufe 5 ----
   LEVELS[4]={n:5,title:'Profi & Umstieg',sub:'Timing, Auto-Follow, Move in Black, Block-Cues, Pages, Syntax und Auflösung'};
+  LEVELS.push({n:6,title:'Kleine Pulte',sub:'DMX-192 und Co.: so arbeiten die günstigen Einsteigerpulte'});
   GLOSSARY.push(
     {id:'delay',term:'Delay & Timing pro Attribut',cat:'Wiedergabe',text:'Jede Attributgruppe eines Cues kann eine eigene Fade-Zeit und eine Verzögerung haben, z. B. Farbe erst nach 2 Sekunden, Position schnell und Dimmer langsam.',ma:'Fade / Delay (pro Attribut)',cs:'Fade / Delay',avo:'Fade / Delay',eos:'Time / Delay (Discrete Timing)',lumen:'⏱ TIMING im Cue Stack'},
     {id:'follow',term:'Follow / Wait',cat:'Wiedergabe',text:'Ein Cue startet automatisch, ohne GO. Entweder wenn der vorherige fertig ist oder nach einer festen Zeit.',ma:'Trigger: Follow / Time',cs:'Wait / Halt',avo:'Link',eos:'Follow / Hang',lumen:'⏱ TIMING → DANACH'},
@@ -2349,7 +2384,7 @@ main{padding:13px 0 25px}
     spot16:{name:'Beispiel-Spot · 16 Bit · 12 CH',text:'pan panfine tilt tiltfine fix:0 dim shutter(255,64,95) r g b gobo(0,16,32) zoom'},
     wash16:{name:'Beispiel-Wash RGBW · 16 Bit · 13 CH',text:'pan panfine tilt tiltfine fix:0 dim shutter(255,64,95) r g b w zoom fix:0'},
     par3:{name:'LED PAR RGB · 3 CH',text:'r g b'},
-    par4:{name:'LED PAR Dimmer + RGB · 4 CH',text:'dim r g b'},
+    par4:{name:'LED PAR Dimmer + RGB · 4 CH (auch Puppen-PAR)',text:'dim r g b'},
     par7:{name:'LED PAR RGBW · 7 CH',text:'dim r g b w strobe fix:0'},
     dim1:{name:'Dimmer / Halogen · 1 CH',text:'dim'},
     pix3:{name:'Pixel · 3 LEDs · 9 CH (Puppen-Controller)',text:'rgb*3'},
@@ -2389,6 +2424,7 @@ main{padding:13px 0 25px}
   function hwCh(d){return d&&d.bind==='mh'&&d.bindIndex>=0&&d.bindIndex<8?profLen(d.bindIndex):(hwSpecs[d?.type]?.ch||0);}
   // Das echte Ausgabebild: 512 Kanäle, genau so wie sie übers Kabel gehen würden.
   function buildFrame(t){
+    if(deskMode==='d192')return {data:Uint8Array.from(d192Frame())};
     const data=new Uint8Array(512);
     fixtures.forEach((fx,i)=>{
       const f=outputFixture(i,t),prof=profParsed(i);
@@ -2407,6 +2443,306 @@ main{padding:13px 0 25px}
       });
     });
     return {data};
+  }
+
+  // ==== Pult-Umschalter: Profi-Pult oder DMX-192 (Einsteigerpult mit 12 Scannern × 16 Kanälen, 8 Fadern) ====
+  const DESK_KEY='lumen-desk-mode',D192_KEY='lumen-d192-v1';
+  let deskMode='pro';
+  const d192={sel:new Set([0]),page:0,live:new Uint8Array(192),from:new Float32Array(192),out:new Float32Array(192),fadeStart:0,fadeDur:0,
+    prog:false,rec:false,del:false,bank:0,banks:Array.from({length:30},()=>Array(8).fill(null)),chases:Array.from({length:6},()=>[]),chaseEdit:-1,
+    run:{chase:-1,bankAuto:false,auto:false,music:false,step:-1,nextAt:0},blackout:false,speed:128,fade:0,tapMs:0,taps:[],disp:'',dispSub:'',dispUntil:0,lastFrameT:-1,frame:new Uint8Array(512)};
+  const d192StepSec=()=>d192.tapMs?d192.tapMs/1000:0.1*Math.pow(6000,d192.speed/255);      // 0,1 s … 10 min
+  const d192FadeSec=()=>30*Math.pow(d192.fade/255,2);                                        // 0 … 30 s
+  const fmtSec=s=>s<1?s.toFixed(2)+' s':s<60?s.toFixed(1)+' s':Math.floor(s/60)+' min '+Math.round(s%60)+' s';
+  function d192Save(){try{localStorage.setItem(D192_KEY,JSON.stringify({bank:d192.bank,page:d192.page,live:Array.from(d192.live),speed:d192.speed,fade:d192.fade,
+    banks:d192.banks.map(b=>b.map(s=>s?Array.from(s):null)),chases:d192.chases}));}catch(e){}}
+  let d192SaveT=0;const d192SaveSoon=()=>{clearTimeout(d192SaveT);d192SaveT=setTimeout(d192Save,400);};
+  function d192Load(){try{const s=JSON.parse(localStorage.getItem(D192_KEY)||'null');if(!s)return;
+    d192.bank=clamp(s.bank|0,0,29);d192.page=s.page?1:0;d192.speed=clamp(s.speed??128,0,255);d192.fade=clamp(s.fade??0,0,255);
+    if(Array.isArray(s.live))d192.live=Uint8Array.from(s.live.slice(0,192));d192.out=Float32Array.from(d192.live);
+    if(Array.isArray(s.banks))d192.banks=Array.from({length:30},(_,b)=>Array.from({length:8},(_,k)=>{const v=s.banks[b]?.[k];return Array.isArray(v)?Uint8Array.from(v.slice(0,192)):null;}));
+    if(Array.isArray(s.chases))d192.chases=Array.from({length:6},(_,c)=>(Array.isArray(s.chases[c])?s.chases[c]:[]).filter(x=>x&&x.bank>=0&&x.bank<30&&x.scene>=0&&x.scene<8).slice(0,240));
+  }catch(e){}}
+  function d192Say(big,sub,ms=1600){d192.disp=big;d192.dispSub=sub||'';d192.dispUntil=performance.now()+ms;d192UI();}
+  // Ausgabe: Kanal 1–192 (Scanner 1 = 1–16, Scanner 2 = 17–32 …)
+  function d192Frame(){
+    const now=performance.now();
+    if(now!==d192.lastFrameT){
+      d192.lastFrameT=now;d192Run(now);
+      const p=d192.fadeDur>0?clamp((now-d192.fadeStart)/d192.fadeDur,0,1):1;
+      for(let c=0;c<192;c++)d192.out[c]=p>=1?d192.live[c]:d192.from[c]+(d192.live[c]-d192.from[c])*p;
+      d192.frame.fill(0);if(!d192.blackout)for(let c=0;c<192;c++)d192.frame[c]=Math.round(d192.out[c]);
+    }
+    return d192.frame;
+  }
+  function d192Recall(vals){
+    d192.from=Float32Array.from(d192.out);d192.live=Uint8Array.from(vals);d192.fadeStart=performance.now();d192.fadeDur=d192FadeSec()*1000;
+    d192FadersFromSel();d192SaveSoon();
+  }
+  function d192Steps(){
+    if(d192.run.chase>=0)return d192.chases[d192.run.chase].filter(st=>d192.banks[st.bank][st.scene]);
+    if(d192.run.bankAuto)return d192.banks[d192.bank].map((s,k)=>s?{bank:d192.bank,scene:k}:null).filter(Boolean);
+    return [];
+  }
+  function d192Next(){
+    const steps=d192Steps();if(!steps.length)return;
+    d192.run.step=(d192.run.step+1)%steps.length;const st=steps[d192.run.step];d192Recall(d192.banks[st.bank][st.scene]);
+    learnEvent('d192step',{chase:d192.run.chase,step:d192.run.step});
+    if(performance.now()>d192.dispUntil)d192UI();
+  }
+  function d192Run(now){
+    const r=d192.run;if(r.chase<0&&!r.bankAuto)return;
+    if(r.auto&&now>=r.nextAt){d192Next();r.nextAt=now+d192StepSec()*1000;}
+  }
+  // Takt für den Music-Modus (kommt aus der Takterkennung)
+  function d192Beat(){if(deskMode==='d192'&&d192.run.music&&(d192.run.chase>=0||d192.run.bankAuto))d192Next();}
+  // Fixture-Zustand aus dem DMX-Bild zurückrechnen (für die 3D-Bühne): so sieht man, was das Pult tatsächlich ausgibt
+  function decodeFixture(i,data){
+    const base=fixtures[i],prof=profParsed(i),a0=base.address-1;
+    const get=k=>{const a=a0+k;return a>=0&&a<512?data[a]:0;};
+    let dim=null,r=0,g=0,b=0,w=0,pan=null,tilt=null,strobe=0,zoom=null,gobo='open',nR=0;
+    prof.forEach((c,k)=>{const v=get(k);
+      if(c.t==='dim')dim=v;else if(c.t==='r'){r+=v;nR++;}else if(c.t==='g')g+=v;else if(c.t==='b')b+=v;else if(c.t==='w')w=v;
+      else if(c.t==='pan')pan=v;else if(c.t==='tilt')tilt=v;else if(c.t==='strobe')strobe=v;else if(c.t==='zoom')zoom=v;
+      else if(c.t==='shutter'){if(v<Math.min(c.open,c.min)/2&&c.open>c.min)dim=0;else if(v>=c.min&&v<=c.max)strobe=Math.max(1,Math.round((v-c.min)/Math.max(1,c.max-c.min)*255));}
+      else if(c.t==='gobo'){let best=0,bd=999;c.vals.forEach((gv,gi)=>{const d=Math.abs(gv-v);if(d<bd){bd=d;best=gi;}});gobo=['open','dots','star'][best]||'open';}
+    });
+    if(nR>1){r/=nR;g/=nR;b/=nR;}                       // Pixel-Geräte: Mittelwert aller LEDs
+    r=Math.min(255,r+w);g=Math.min(255,g+w);b=Math.min(255,b+w);
+    const m=Math.max(r,g,b);
+    let dimmer=dim===null?m:dim;
+    const color=m>0?rgbHex(r/m*255,g/m*255,b/m*255):'#000000';
+    if(m===0)dimmer=0;
+    return {...base,dimmer,color,pan:pan??base.pan,tilt:tilt??base.tilt,zoom:zoom??base.zoom,strobe,gobo};
+  }
+  let d192FixCacheT=-1,d192FixCache=[];
+  function d192Fixture(i){const f=d192Frame();if(d192.lastFrameT!==d192FixCacheT){d192FixCacheT=d192.lastFrameT;d192FixCache=[];}return d192FixCache[i]||(d192FixCache[i]=decodeFixture(i,f));}
+
+  // ---- Bedienung ----
+  function d192FadersFromSel(){
+    const sc=[...d192.sel][0];
+    document.querySelectorAll('.d192-fader').forEach((el,k)=>{el.value=sc===undefined?0:d192.live[sc*16+d192.page*8+k];});
+  }
+  function d192Fader(k,v){
+    if(!d192.sel.size){d192Say('----','Erst einen Scanner wählen (Taste 1–12)');return;}
+    d192.sel.forEach(sc=>{d192.live[sc*16+d192.page*8+k]=v;d192.out[sc*16+d192.page*8+k]=v;});d192.fadeDur=0;
+    const ch=d192.page*8+k+1;d192Say(String(v).padStart(3,'0'),`Kanal ${ch} von Scanner ${[...d192.sel].map(s=>s+1).join('+')} · DMX ${[...d192.sel].map(s=>s*16+ch).join(', ')}`,1200);
+    learnEvent('d192fader',{ch,v,sel:[...d192.sel]});d192SaveSoon();
+  }
+  function d192Scanner(n){
+    if(d192.sel.has(n))d192.sel.delete(n);else d192.sel.add(n);
+    d192FadersFromSel();d192Say('Sc'+String(n+1).padStart(2,'0'),d192.sel.size?`Gewählt: Scanner ${[...d192.sel].map(s=>s+1).join(', ')} · Kanäle ${d192.page?'9–16 (Page B)':'1–8 (Page A)'}`:'Kein Scanner gewählt');
+    learnEvent('d192scanner',{n:n+1,on:d192.sel.has(n)});
+  }
+  function d192Scene(k){
+    const b=d192.bank;
+    if(d192.prog){
+      if(d192.chaseEdit>=0){
+        if(!d192.banks[b][k]){d192Say('nonE',`Bank ${b+1} Szene ${k+1} ist leer – erst speichern`);return;}
+        const ch=d192.chases[d192.chaseEdit];if(ch.length>=240){d192Say('FULL','Chase ist voll (240 Schritte)');return;}
+        ch.push({bank:b,scene:k});d192Say('St'+String(ch.length).padStart(2,'0'),`Chase ${d192.chaseEdit+1}: Schritt ${ch.length} = Bank ${b+1} Szene ${k+1}`);learnEvent('d192chaseadd',{chase:d192.chaseEdit+1,len:ch.length});d192SaveSoon();return;
+      }
+      if(d192.rec){d192.banks[b][k]=Uint8Array.from(d192.live);d192.rec=false;d192Say('S-'+(k+1),`Gespeichert: Bank ${b+1}, Szene ${k+1}`);learnEvent('d192store',{bank:b+1,scene:k+1});d192SaveSoon();return;}
+      if(d192.del){d192.banks[b][k]=null;d192.del=false;d192Say('dEL',`Gelöscht: Bank ${b+1}, Szene ${k+1}`);d192SaveSoon();return;}
+      if(d192.banks[b][k]){d192Recall(d192.banks[b][k]);d192Say('S-'+(k+1),'Szene zum Bearbeiten geladen · ändern, dann MIDI/REC und Szene drücken');}
+      else d192Say('nonE','Leer · zum Speichern erst MIDI/REC, dann diese Szenen-Taste');
+      return;
+    }
+    if(!d192.banks[b][k]){d192Say('nonE',`Bank ${b+1} Szene ${k+1} ist leer`);return;}
+    d192.run.chase=-1;d192.run.bankAuto=false;d192.run.step=-1;
+    d192Recall(d192.banks[b][k]);d192Say('S-'+(k+1),`Bank ${b+1} Szene ${k+1} · Überblendzeit ${fmtSec(d192FadeSec())}`);learnEvent('d192recall',{bank:b+1,scene:k+1});
+  }
+  function d192Chase(c){
+    if(d192.prog){
+      if(d192.chaseEdit===c){d192.chaseEdit=-1;d192Say('Ch'+(c+1),`Chase ${c+1} fertig: ${d192.chases[c].length} Schritte`);return;}
+      d192.chaseEdit=c;d192.rec=false;d192.del=false;d192Say('Ch'+(c+1),`Chase ${c+1} bearbeiten · Bank wählen, Szenen-Tasten drücken = Schritte anhängen · AUTO/DEL = letzten löschen · Chase-Taste = fertig`,4000);
+      learnEvent('d192chaseedit',{chase:c+1});return;
+    }
+    if(d192.run.chase===c){d192.run.chase=-1;d192Say('StoP',`Chase ${c+1} gestoppt`);learnEvent('d192chase',{chase:c+1,on:false});return;}
+    if(!d192.chases[c].length){d192Say('nonE',`Chase ${c+1} ist leer · im Programmiermodus füllen`);return;}
+    d192.run.chase=c;d192.run.bankAuto=false;d192.run.step=-1;if(!d192.run.music)d192.run.auto=true;d192.run.nextAt=0;
+    d192Say('Ch'+(c+1),`Chase ${c+1} läuft · ${d192.chases[c].length} Schritte · ${d192.run.music?'MUSIC: weiter im Takt':'AUTO: alle '+fmtSec(d192StepSec())}`);learnEvent('d192chase',{chase:c+1,on:true});
+  }
+  function d192Button(id){
+    const r=d192.run;
+    switch(id){
+      case 'rec':
+        if(!d192.prog){d192Say('Prog','Speichern geht nur im Programmiermodus: PROGRAM 2 s gedrückt halten');return;}
+        d192.rec=!d192.rec;d192.del=false;d192Say(d192.rec?'rEC':'----',d192.rec?'Jetzt die Szenen-Taste drücken, unter der gespeichert wird':'Abgebrochen');break;
+      case 'auto':
+        if(d192.prog){
+          if(d192.chaseEdit>=0){const ch=d192.chases[d192.chaseEdit];ch.pop();d192Say('St'+String(ch.length).padStart(2,'0'),`Letzten Schritt gelöscht · Chase ${d192.chaseEdit+1} hat ${ch.length} Schritte`);d192SaveSoon();return;}
+          d192.del=!d192.del;d192.rec=false;d192Say(d192.del?'dEL':'----',d192.del?'Jetzt die Szenen-Taste drücken, die gelöscht wird':'Abgebrochen');return;
+        }
+        if(r.chase<0&&!r.bankAuto){if(!d192.banks[d192.bank].some(Boolean)){d192Say('nonE',`Bank ${d192.bank+1} hat keine Szenen`);return;}r.bankAuto=true;r.step=-1;}
+        r.auto=!r.auto||r.music;r.music=false;r.nextAt=0;
+        if(!r.auto&&r.bankAuto)r.bankAuto=false;
+        d192Say(r.auto?'Auto':'StoP',r.auto?`${r.chase>=0?'Chase '+(r.chase+1):'Bank '+(d192.bank+1)} läuft automatisch · Schrittzeit ${fmtSec(d192StepSec())} (SPEED-Fader)`:'Automatik aus');learnEvent('d192auto',{on:r.auto});break;
+      case 'music':
+        if(d192.prog){d192Say('----','Bank kopieren ist hier nicht nachgebaut');return;}
+        if(r.chase<0&&!r.bankAuto){if(!d192.banks[d192.bank].some(Boolean)){d192Say('nonE',`Bank ${d192.bank+1} hat keine Szenen`);return;}r.bankAuto=true;r.step=-1;}
+        r.music=!r.music;r.auto=!r.music&&r.auto;
+        d192Say(r.music?'SoUn':'StoP',r.music?'MUSIC: Schritt im Takt der Musik (Song in Lumen abspielen oder Mikrofon)':'Music-Modus aus');if(r.music)beatStart();learnEvent('d192music',{on:r.music});break;
+      case 'up':case 'down':
+        d192.bank=(d192.bank+(id==='up'?1:29))%30;d192Say('b'+String(d192.bank+1).padStart(2,'0'),`Bank ${d192.bank+1} · ${d192.banks[d192.bank].filter(Boolean).length} von 8 Szenen belegt`);learnEvent('d192bank',{bank:d192.bank+1});d192SaveSoon();break;
+      case 'tap':{
+        const t=performance.now();d192.taps=d192.taps.filter(x=>t-x<4000);d192.taps.push(t);
+        if(d192.taps.length>=2){const d=(d192.taps.at(-1)-d192.taps[0])/(d192.taps.length-1);d192.tapMs=d;d192Say(fmtSec(d/1000).replace(' s','s'),`Tap: Schrittzeit ${fmtSec(d/1000)} (SPEED-Fader bewegen = wieder SPEED)`);}
+        else d192Say('tAP','Im Takt mehrmals tippen');learnEvent('d192tap');break;}
+      case 'blackout':d192.blackout=!d192.blackout;d192Say(d192.blackout?'bLAc':'----',d192.blackout?'BLACKOUT: alle Kanäle 0':'Blackout aus');learnEvent('d192blackout',{on:d192.blackout});break;
+      case 'page':d192.page^=1;d192FadersFromSel();d192Say(d192.page?'PG-b':'PG-A',d192.page?'Page B: Fader steuern Kanal 9–16':'Page A: Fader steuern Kanal 1–8');learnEvent('d192page',{page:d192.page});d192SaveSoon();break;
+    }
+    d192UI();
+  }
+  function d192SetProg(on){
+    d192.prog=on;d192.rec=false;d192.del=false;d192.chaseEdit=-1;
+    if(on){d192.run.chase=-1;d192.run.bankAuto=false;d192.run.auto=false;d192.run.music=false;}
+    d192Say(on?'Prog':'----',on?'Programmiermodus: Scanner wählen, Fader stellen, MIDI/REC + Szenen-Taste = speichern':'Programmiermodus beendet');learnEvent('d192prog',{on});
+  }
+  function d192UI(){
+    if(!$('d192'))return;
+    const now=performance.now(),r=d192.run;
+    let big,sub;
+    if(now<d192.dispUntil){big=d192.disp;sub=d192.dispSub;}
+    else if(d192.prog){big=d192.chaseEdit>=0?'Ch'+(d192.chaseEdit+1):'b'+String(d192.bank+1).padStart(2,'0');sub=d192.chaseEdit>=0?`Chase ${d192.chaseEdit+1} bearbeiten · ${d192.chases[d192.chaseEdit].length} Schritte`:`Programmiermodus · Bank ${d192.bank+1}`;}
+    else if(r.chase>=0||r.bankAuto){const n=d192Steps().length,st=r.step<0?'-':String((r.step%Math.max(1,n))+1);big=(r.chase>=0?'C':'b')+(r.chase>=0?r.chase+1:String(d192.bank+1).padStart(2,'0'))+'.'+st;sub=`${r.chase>=0?'Chase '+(r.chase+1):'Bank '+(d192.bank+1)} · Schritt ${st}/${n} · ${r.music?'MUSIC':r.auto?'AUTO '+fmtSec(d192StepSec()):'angehalten'}`;}
+    else{big='b'+String(d192.bank+1).padStart(2,'0');sub=`Bank ${d192.bank+1} · Fader: Kanal ${d192.page?'9–16':'1–8'} · Überblendzeit ${fmtSec(d192FadeSec())}`;}
+    $('d192Disp').textContent=big;$('d192DispSub').textContent=sub;
+    document.querySelectorAll('[data-d192sc]').forEach(b=>b.classList.toggle('on',d192.sel.has(Number(b.dataset.d192sc))));
+    document.querySelectorAll('[data-d192scene]').forEach(b=>{const k=Number(b.dataset.d192scene);b.classList.toggle('has',!!d192.banks[d192.bank][k]);});
+    document.querySelectorAll('[data-d192chase]').forEach(b=>{const c=Number(b.dataset.d192chase);b.classList.toggle('on',r.chase===c||d192.chaseEdit===c);b.classList.toggle('has',d192.chases[c].length>0);});
+    const led=(id,on,blink)=>{const el=document.querySelector(`[data-d192fn="${id}"]`);if(el){el.classList.toggle('on',!!on);el.classList.toggle('blink',!!blink);}};
+    led('prog',d192.prog,d192.prog);led('rec',d192.rec,d192.rec);led('auto',r.auto||d192.del,d192.del);led('music',r.music);led('blackout',d192.blackout,d192.blackout);led('page',d192.page);
+    $('d192SpeedVal').textContent=d192.tapMs?'TAP '+fmtSec(d192.tapMs/1000):fmtSec(d192StepSec());$('d192FadeVal').textContent=fmtSec(d192FadeSec());
+  }
+  function d192Fit(){
+    const wrap=$('d192Wrap'),rot=$('d192Rot'),panel=$('d192');if(!wrap||wrap.hidden)return;
+    panel.style.transform='';rot.style.transform='';
+    const W=panel.offsetWidth,H=panel.offsetHeight,avail=wrap.clientWidth;
+    const portrait=window.innerHeight>window.innerWidth&&avail<760;
+    if(portrait){                                  // Handy hochkant: Pult quer auf die lange Seite legen
+      const s=Math.min(avail/H,(window.innerHeight*0.92)/W);
+      rot.style.width=W+'px';rot.style.height=H+'px';rot.style.transformOrigin='0 0';
+      rot.style.transform=`translate(${(avail-H*s)/2}px,${W*s}px) rotate(-90deg) scale(${s})`;wrap.style.height=(W*s)+'px';
+    }else{const s=Math.min(1,avail/W);rot.style.width=W+'px';rot.style.height=H+'px';rot.style.transformOrigin='0 0';rot.style.transform=`translate(${Math.max(0,(avail-W*s)/2)}px,0) scale(${s})`;wrap.style.height=(H*s)+'px';}
+  }
+  function setDeskMode(m,quiet){
+    deskMode=m==='d192'?'d192':'pro';try{localStorage.setItem(DESK_KEY,deskMode);}catch(e){}
+    document.querySelectorAll('[data-desk]').forEach(b=>{b.classList.toggle('active',b.dataset.desk===deskMode);b.setAttribute('aria-selected',String(b.dataset.desk===deskMode));});
+    const surf=document.querySelector('.console-control-surface');if(surf)surf.hidden=deskMode==='d192';
+    $('d192Wrap').hidden=deskMode!=='d192';
+    document.body.classList.toggle('desk-d192',deskMode==='d192');
+    if(deskMode==='d192'){d192.out=Float32Array.from(d192.live);d192FadersFromSel();d192UI();requestAnimationFrame(d192Fit);}
+    learnEvent('deskMode',{mode:deskMode});
+    if(!quiet)toast(deskMode==='d192'?'DMX-192 aktiv · Scanner 1 = Kanal 1–16, Scanner 2 = 17–32 …':'Profi-Pult aktiv');
+  }
+  function d192Init(){
+    if(!$('d192'))return;
+    d192Load();
+    document.querySelectorAll('[data-desk]').forEach(b=>b.onclick=()=>setDeskMode(b.dataset.desk));
+    document.querySelectorAll('[data-d192sc]').forEach(b=>b.onclick=()=>{d192Scanner(Number(b.dataset.d192sc));d192UI();});
+    document.querySelectorAll('[data-d192scene]').forEach(b=>b.onclick=()=>{d192Scene(Number(b.dataset.d192scene));d192UI();});
+    document.querySelectorAll('[data-d192chase]').forEach(b=>b.onclick=()=>{d192Chase(Number(b.dataset.d192chase));d192UI();});
+    document.querySelectorAll('.d192-fader').forEach((el,k)=>el.addEventListener('input',()=>d192Fader(k,Number(el.value))));
+    document.querySelectorAll('[data-d192fn]').forEach(b=>{const id=b.dataset.d192fn;
+      if(id==='prog'){let t=0;const down=()=>{t=setTimeout(()=>{t=0;d192SetProg(!d192.prog);d192UI();},1500);d192Say(d192.prog?'Prog':'----',d192.prog?'Gedrückt halten zum Beenden …':'Gedrückt halten (2 s) …',1600);};
+        const up=()=>{if(t){clearTimeout(t);t=0;d192Say(d192.prog?'Prog':'----','PROGRAM muss etwa 2 Sekunden gedrückt bleiben',1800);}};
+        b.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(e=>b.addEventListener(e,up));b.addEventListener('contextmenu',e=>e.preventDefault());}
+      else b.onclick=()=>d192Button(id);});
+    $('d192Speed').value=d192.speed;$('d192Fade').value=d192.fade;
+    $('d192Speed').addEventListener('input',e=>{d192.speed=Number(e.target.value);d192.tapMs=0;d192.taps=[];d192UI();d192SaveSoon();});
+    $('d192Fade').addEventListener('input',e=>{d192.fade=Number(e.target.value);d192UI();d192SaveSoon();});
+    window.addEventListener('resize',()=>requestAnimationFrame(d192Fit));
+    setInterval(()=>{if(deskMode==='d192')d192UI();},250);
+    let m='pro';try{m=localStorage.getItem(DESK_KEY)||'pro';}catch(e){}
+    setDeskMode(m,true);
+  }
+  setTimeout(d192Init,0);
+  // für Tests und Neugierige in der Browser-Konsole: lumenDebug.frame() = aktuelles DMX-Bild
+  // ==== Rack / Pixel-Mapper: Lumen rechnet Geräte (z. B. Puppen-PAR mit Dimmer + RGB) in die LEDs an der Datenleitung des Racks um ====
+  const RACK_KEY='lumen-rack-v1',RACK_FRESH=(()=>{try{return !localStorage.getItem('lumen-show-v1');}catch(e){return false;}})();
+  const rack={leds:[3,3,3,3,3,3,16,16],format:'auto'};
+  try{const r=JSON.parse(localStorage.getItem(RACK_KEY)||'null');if(r){if(Array.isArray(r.leds))rack.leds=Array.from({length:8},(_,i)=>clamp(Math.round(Number(r.leds[i])||0),0,170));if(['auto','dmx','pixel'].includes(r.format))rack.format=r.format;}}catch(e){}
+  function rackSave(){try{localStorage.setItem(RACK_KEY,JSON.stringify(rack));}catch(e){}}
+  const rackPixelMode=()=>rack.format==='pixel'||(rack.format==='auto'&&dmxOut.kind==='ws');
+  const isPixProfile=prof=>prof.length>=3&&prof.length%3===0&&prof.every((c,k)=>c.t==='rgb'[k%3]);
+  function rackPixelFrame(t){
+    const dmx=buildFrame(t).data,out=new Uint8Array(512);let pos=0;
+    for(let i=0;i<8&&pos<510;i++){
+      const n=rack.leds[i];if(!n)continue;const prof=profParsed(i);
+      if(isPixProfile(prof)){                          // Pixel-Gerät: jede LED einzeln aus dem DMX-Bild übernehmen
+        const a0=fixtures[i].address-1,m=prof.length/3;
+        for(let k=0;k<n&&pos<510;k++,pos+=3){const kk=Math.min(k,m-1)*3;for(let c=0;c<3;c++)out[pos+c]=dmx[a0+kk+c]||0;}
+      }else{                                           // normales Gerät: alle LEDs zeigen Farbe × Helligkeit
+        const f=outputFixture(i,t);let inten=deskMode==='d192'?clamp(f.dimmer,0,255):(blackout?0:clamp(f.dimmer,0,255)*grandMaster/255);
+        if(f.strobe>0&&!prof.some(c=>c.t==='strobe'||c.t==='shutter')){const hz=Math.min(12,2+f.strobe/255*18);if(Math.sin(t*hz*Math.PI*2)<=0)inten=0;}
+        const [r,g,b]=hexRGB(f.color).map(v=>Math.round(v*inten/255));
+        for(let k=0;k<n&&pos<510;k++,pos+=3){out[pos]=r;out[pos+1]=g;out[pos+2]=b;}
+      }
+    }
+    return out;
+  }
+  // Rack-Version: beim ersten Start Puppen-Patch vorgeben (MH 01–08 = Puppen-PARs mit Dimmer + RGB im 16er-Raster)
+  function rackPuppetDefaults(){
+    for(let i=0;i<8;i++){outProfiles[i]={id:'par4',text:''};fixtures[i].address=i*16+1;}
+    rack.leds=[3,3,3,3,3,3,16,16];rack.format='auto';rackSave();
+    hardwareSyncLegacyAddresses();updatePatch(true);updateInspector();persist();
+    toast('Puppen-Bühne voreingestellt: MH 01–08 = Puppen-PARs (Dimmer + RGB), Adressen 1, 17, 33 …');
+  }
+  setTimeout(()=>{const fs=$('dmxFormat');if(!fs)return;fs.value=rack.format;fs.onchange=()=>{rack.format=fs.value;rackSave();learnEvent('rackFormat',{f:rack.format});};},0);
+  // ==== Rack-Update: Hinweis mit INSTALLIEREN und SPÄTER (installiert wird nur auf Knopfdruck) ====
+  const RACK_UPD_KEY='lumen-rack-update-later';
+  function rackUpdateBar(info){
+    $('rackUpdBar')?.remove();
+    if(!info||!info.update||info.updating)return;
+    try{const l=JSON.parse(localStorage.getItem(RACK_UPD_KEY)||'null');if(l&&l.latest===info.latest&&Date.now()<l.until)return;}catch(e){}
+    const bar=document.createElement('div');bar.id='rackUpdBar';bar.setAttribute('role','status');
+    bar.style.cssText='position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);background:#121b22;border:1px solid #dcf97b;border-radius:12px;padding:10px 14px;box-shadow:0 10px 30px #000a;color:#dfe6ec;font:13px/1.35 system-ui,sans-serif';
+    bar.innerHTML=`<span>⬆ <b>Rack-Update verfügbar:</b> firmware-${info.latest} <small style="color:#7e91a0">(installiert: ${info.build?'firmware-'+info.build:'selbst gebaut'})</small></span><button type="button" class="btn" id="rackUpdGo" style="background:#dcf97b;color:#0b1117">INSTALLIEREN</button><button type="button" class="btn" id="rackUpdLater">SPÄTER</button>`;
+    document.body.append(bar);
+    $('rackUpdLater').onclick=()=>{try{localStorage.setItem(RACK_UPD_KEY,JSON.stringify({latest:info.latest,until:Date.now()+24*3600*1000}));}catch(e){}bar.remove();toast('Erinnerung morgen wieder · Installieren geht auch über ⚙ RACK-EINSTELLUNGEN');};
+    $('rackUpdGo').onclick=async()=>{
+      if(!confirm(`Firmware ${info.latest} jetzt installieren?\n\nDas Rack lädt das Update von GitHub (etwa 1 Minute) und startet dann neu. Das Licht geht dabei kurz aus. Nicht während einer Vorstellung!`))return;
+      try{const r=await fetch('/api/update/install',{method:'POST'});if(!r.ok)throw Error(r.status);}catch(e){toast('Update konnte nicht gestartet werden');return;}
+      bar.innerHTML='<span>⏳ <b>Update läuft …</b> Das Rack lädt die neue Firmware und startet neu. Bitte warten.</span>';
+      const t0=Date.now();
+      const poll=async()=>{
+        try{const j=await (await fetch('/api/info',{cache:'no-store'})).json();if(j.build>=info.latest){bar.innerHTML='<span>✓ <b>Rack aktualisiert</b> auf firmware-'+j.build+'. Lumen lädt neu …</span>';setTimeout(()=>location.reload(),1500);return;}}catch(e){}
+        if(Date.now()-t0>4*60*1000){bar.innerHTML='<span>Das Update dauert ungewöhnlich lange. Rack-Einstellungen öffnen und nachsehen.</span>';return;}
+        setTimeout(poll,4000);
+      };
+      setTimeout(poll,8000);
+    };
+  }
+  function rackInfoPoll(){fetch('/api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.lumen8rack)rackUpdateBar(j);}).catch(()=>{});}
+  window.lumenDebug={frame:()=>buildFrame(performance.now()/1000).data,rackFrame:()=>rackPixelFrame(performance.now()/1000),rack,fixture:i=>outputFixture(i,performance.now()/1000)};
+
+  // ==== Takterkennung für den Music-Modus: aus dem Song in Lumen (ohne Freigabe) oder vom Mikrofon (nur über https) ====
+  let beatCtx=null,beatSrcEl=null,beatAnalyser=null,beatMicSrc=null,beatTimer=0,beatAvg=0,beatLast=0,beatBuf=null;
+  async function beatStart(){
+    try{
+      beatCtx=beatCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(beatCtx.state==='suspended')await beatCtx.resume();
+      if(!beatAnalyser){beatAnalyser=beatCtx.createAnalyser();beatAnalyser.fftSize=1024;beatAnalyser.smoothingTimeConstant=0.15;beatBuf=new Uint8Array(beatAnalyser.frequencyBinCount);}
+      if(!beatSrcEl){beatSrcEl=beatCtx.createMediaElementSource(audio);beatSrcEl.connect(beatAnalyser);beatSrcEl.connect(beatCtx.destination);}
+      const songRunning=hasMusic()&&!audio.paused;
+      if(!songRunning&&!beatMicSrc){
+        if(window.isSecureContext&&navigator.mediaDevices?.getUserMedia){
+          const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}});
+          beatMicSrc=beatCtx.createMediaStreamSource(st);beatMicSrc.connect(beatAnalyser);toast('Music-Modus: Mikrofon hört mit');
+        }else toast('Music-Modus: Spiel einen Song in Lumen ab (AUDIO). Das Mikrofon erlaubt der Browser nur über https.');
+      }
+    }catch(e){toast('Takterkennung nicht möglich: '+(e.message||e.name));}
+    if(!beatTimer)beatTimer=setInterval(beatTick,20);
+  }
+  function beatTick(){
+    if(!beatAnalyser)return;
+    beatAnalyser.getByteFrequencyData(beatBuf);
+    const hz=beatCtx.sampleRate/beatAnalyser.fftSize;let e=0,n=0;
+    for(let k=Math.max(1,Math.floor(40/hz));k<=Math.ceil(160/hz);k++){e+=beatBuf[k];n++;}   // Bass 40–160 Hz
+    e/=Math.max(1,n);beatAvg=beatAvg*0.96+e*0.04;
+    const now=performance.now();
+    if(e>beatAvg*1.3&&e>40&&now-beatLast>300){beatLast=now;d192Beat();const l=document.querySelector('[data-d192fn="music"]');if(l){l.classList.add('beat');setTimeout(()=>l.classList.remove('beat'),90);}}
   }
 
   // ---- Ausgabe an echte Hardware ----
@@ -2433,8 +2769,9 @@ main{padding:13px 0 25px}
   async function dmxTick(){
     if(!dmxOut.connected||dmxOut.busy)return;dmxOut.busy=true;
     try{
-      const data=dmxOut.armed?buildFrame(performance.now()/1000).data:new Uint8Array(512);
-      if(dmxOut.armed&&performance.now()<dmxOut.testUntil){data[0]=data[1]=data[2]=data[3]=255;}
+      const pix=rackPixelMode(),t=performance.now()/1000;
+      const data=dmxOut.armed?(pix?rackPixelFrame(t):buildFrame(t).data):new Uint8Array(512);
+      if(dmxOut.armed&&performance.now()<dmxOut.testUntil){if(pix)data.fill(255,0,9);else data[0]=data[1]=data[2]=data[3]=255;}
       dmxOut.last=data;
       let to;const timeout=new Promise((_,rej)=>{to=setTimeout(()=>rej(Error('TIMEOUT')),1500);});
       try{await Promise.race([dmxSendFrame(data),timeout]);}finally{clearTimeout(to);}
@@ -2572,10 +2909,12 @@ setInterval(()=>{if(count)console.log(count+' Art-Net-Pakete gesendet');count=0;
     $('dmxOpenPatch').onclick=()=>{$('dmxOutDialog').close();$('patchBtn').click();};
     $('dmxBridgeDl').onclick=()=>{const url=URL.createObjectURL(new Blob([BRIDGE_JS],{type:'text/javascript'}));const a=document.createElement('a');a.href=url;a.download='lumen-artnet-bridge.js';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Bridge-Skript heruntergeladen');};
     $('dmxOutDialog').addEventListener('click',e=>{if(e.target===$('dmxOutDialog'))$('dmxOutDialog').close();});
-    $('patchAuto').onclick=()=>{let a=1;for(let i=0;i<8;i++){const len=profLen(i);if(a+len-1>512){toast('Nicht genug Kanäle in Universe 1');return;}fixtures[i].address=a;a+=len;}hardwareSyncLegacyAddresses();updatePatch(true);updateInspector();persist();toast('Adressen fortlaufend nach Profil vergeben');};
+    $('patchAuto').onclick=()=>{const raster=deskMode==='d192';let a=1;for(let i=0;i<8;i++){const len=profLen(i),step=raster?Math.ceil(len/16)*16:len;if(a+len-1>512){toast('Nicht genug Kanäle in Universe 1');return;}fixtures[i].address=a;a+=step;}hardwareSyncLegacyAddresses();updatePatch(true);updateInspector();persist();learnEvent('patchAuto',{raster});toast(raster?'Adressen im 16er-Raster fürs DMX-192: Scanner 1 = 1, Scanner 2 = 17, Scanner 3 = 33 …':'Adressen fortlaufend nach Profil vergeben');};
     if(/Android/i.test(navigator.userAgent)&&'usb' in navigator)$('dmxKind').value='webusb';
     // Vom Rack geladen? Dann gleich WLAN auswählen.
     if(location.protocol==='http:')fetch('/api/info',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.lumen8rack){$('dmxKind').value='ws';updateDmxOutUI();toast('Lumen8-Rack erkannt · ⚡ ECHTES LICHT → VERBINDEN');
+      if(RACK_FRESH&&!localStorage.getItem('lumen-rack-v1'))rackPuppetDefaults();
+      rackUpdateBar(j);setTimeout(rackInfoPoll,40000);setInterval(rackInfoPoll,30*60*1000);
       if(!$('rackSetupLink')){const a=document.createElement('a');a.id='rackSetupLink';a.href='/setup';a.target='_blank';a.className='btn';a.textContent='⚙ RACK-EINSTELLUNGEN (WLAN)';a.style.cssText='display:inline-block;margin-top:8px;text-decoration:none';$('dmxSupport').after(a);}}}).catch(()=>{});
     if('usb' in navigator)navigator.usb.addEventListener('disconnect',e=>{if(dmxOut.usb&&e.device===dmxOut.usb)dmxDisconnect(true);});
     if('serial' in navigator)navigator.serial.addEventListener('disconnect',e=>{if(dmxOut.port&&e.target===dmxOut.port)dmxDisconnect(true);});
@@ -2602,6 +2941,28 @@ setInterval(()=>{if(count)console.log(count+' Art-Net-Pakete gesendet');count=0;
   // ---- Lektion: Echtes Licht ----
   GLOSSARY.push({id:'interface',term:'DMX-Interface',cat:'Technik',text:'Ein Gerät, das Daten vom Computer in ein DMX-Signal für Scheinwerfer umwandelt, z. B. per USB oder über das Netzwerk (Art-Net-/sACN-Node).',ma:'onPC-Hardware / Node',cs:'MagicDMX / Interface',avo:'T1 / Titan One / Node',eos:'Gadget / Node',lumen:'⚡ ECHTES LICHT: Enttec DMX USB Pro (und kompatible), Open DMX (experimentell), Art-Net über Bridge'});
   GLOSSARY.push({id:'profil',term:'Fixture-Profil / Personality',cat:'Technik',text:'Beschreibt, welcher DMX-Kanal eines Geräts was macht (Kanalbelegung). Es muss zum DMX-Modus passen, der am echten Gerät eingestellt ist.',ma:'Fixture Type (GDTF)',cs:'Personality',avo:'Personality',eos:'Fixture Profile',lumen:'PATCH / DMX → Profil pro Fixture, auch eigene Profile'});
+
+  LESSONS.push(
+    {id:'d192basics',level:6,title:'DMX-192: Scanner & Fader',sub:'Das 30-€-Pult verstehen',terms:['scanner192','dmx','patch'],real:'So ein DMX-192 (auch „Scanner-Controller“) steht in vielen Schulaulen und Jugendclubs. Es kennt keine Fixtures, Farben oder Paletten, sondern nur Kanäle in 16er-Blöcken. Was ein Kanal macht, legt das angeschlossene Gerät fest (DMX-Chart im Handbuch).',steps:[
+      {title:'Schalte auf das DMX-192 um',text:'Unter der Bühne: PULT → DMX-192 · EINSTEIGER.',hint:'Knopf „DMX-192 · EINSTEIGER“ unter dem Show-Monitor',why:'Lumen kann ein Profi-Pult oder ein Einsteigerpult nachbilden, aber immer nur eins: In echt steht auch nur ein Pult am Platz.',where:{sel:'.desk-switch'},check:()=>deskMode==='d192'},
+      {title:'Wähle nur Scanner 1',text:'Die rote LED muss nur bei Scanner 1 leuchten. Tippe andere gewählte Scanner an, bis sie aus sind.',hint:'Tasten SCANNERS links',why:'Scanner 1 steuert DMX-Kanal 1–16. Das Gerät mit Startadresse 1 (hier MH 01) hört darauf.',where:{sel:'.d192-scgrid'},check:()=>d192.sel.size===1&&d192.sel.has(0)},
+      {title:'Zieh Fader 1 ganz hoch',text:'Fader 1 steuert Kanal 1 von Scanner 1. Bei MH 01 ist das der Dimmer.',hint:'Ersten Fader nach oben schieben, im Display steht 255',why:'Welcher Kanal was macht, steht im Profil des Geräts. Hier: Kanal 1 = Dimmer, 2 = Rot, 3 = Grün, 4 = Blau.',where:{sel:'.d192-faders'},live:()=>`Kanal 1: ${d192.live[0]}`,check:()=>d192.live[0]>=250},
+      {title:'Mach MH 01 rot',text:'Fader 2 (Rot) hoch, Fader 3 (Grün) und 4 (Blau) ganz runter.',hint:'Fader 2 auf 255, Fader 3 und 4 auf 0',why:'Ein einfaches Pult mischt Farben direkt über die Farbkanäle. Ohne Dimmer bleibt es trotzdem dunkel.',where:{sel:'.d192-faders'},live:()=>`R ${d192.live[1]} · G ${d192.live[2]} · B ${d192.live[3]}`,check:()=>d192.live[1]>=200&&d192.live[2]<50&&d192.live[3]<50},
+      {title:'Wechsel auf Page B',text:'Drück PAGE A/B. Jetzt steuern die Fader Kanal 9–16.',hint:'Taste PAGE A/B rechts, die LED leuchtet',why:'Nur 8 Fader für 16 Kanäle: Page B ist die zweite Hälfte jedes Scanners.',where:{sel:'.d192-page'},check:()=>d192.page===1},
+      {title:'Und wieder zurück auf Page A',text:'Drück PAGE A/B noch einmal.',hint:'LED geht aus',why:'Typischer Anfängerfehler: Fader bewegen und nichts passiert, weil noch Page B aktiv ist.',where:{sel:'.d192-page'},check:()=>d192.page===0},
+      Q('16er-Raster','Welche DMX-Kanäle steuert Scanner 3?',['33–48','3–18','17–32','49–64'],0,'Scanner 1 = 1–16, Scanner 2 = 17–32, Scanner 3 = 33–48. Darum stellt man die Geräte auf 1, 17, 33, 49 … ein.')
+    ]},
+    {id:'d192scenes',level:6,title:'DMX-192: Szenen & Chase',sub:'Speichern, abrufen, Lauflicht',terms:['szene192','chase','blackout'],real:'Auf dem echten Gerät ist der Ablauf genauso: PROGRAM gedrückt halten, Look stellen, MIDI/REC und eine Szenen-Taste. Viele schreiben sich die Belegung der Bänke auf Klebeband unter die Fader.',steps:[
+      {title:'Programmiermodus einschalten',text:'Halte PROGRAM etwa 2 Sekunden gedrückt, bis die LED blinkt.',hint:'Taste PROGRAM gedrückt halten',why:'Im Programmiermodus speichern die Szenen-Tasten statt abzuspielen.',where:{sel:'[data-d192fn="prog"]'},check:()=>d192.prog},
+      {title:'Speichere einen Look in Szene 1',text:'Stell einen Look mit den Fadern ein, drück MIDI/REC und dann SCENE 1.',hint:'MIDI/REC, danach SCENE 1',why:'Eine Szene merkt sich alle 192 Kanäle auf einmal.',where:{sel:'[data-d192fn="rec"]'},check:()=>evSince('d192store',d=>d.scene===1)},
+      {title:'Anderer Look in Szene 2',text:'Ändere die Farbe (z. B. Fader 4 Blau hoch, Fader 2 runter) und speichere in SCENE 2.',hint:'Fader stellen, MIDI/REC, SCENE 2',why:'Zwei unterschiedliche Szenen sind der Grundstoff für ein Lauflicht.',where:{sel:'[data-d192scene="1"]'},check:()=>evSince('d192store',d=>d.scene===2)},
+      {title:'Baue Chase 1 aus Szene 1 und 2',text:'Drück CHASE 1, dann SCENE 1 und SCENE 2, dann wieder CHASE 1.',hint:'CHASE 1 → SCENE 1 → SCENE 2 → CHASE 1',why:'Ein Chase ist eine Liste von Szenen, die nacheinander laufen.',where:{sel:'[data-d192chase="0"]'},live:()=>`Chase 1: ${d192.chases[0].length} Schritte`,check:()=>d192.chases[0].length>=2&&d192.chaseEdit<0},
+      {title:'Programmiermodus beenden',text:'Halte PROGRAM wieder etwa 2 Sekunden gedrückt.',hint:'LED hört auf zu blinken',why:'Erst jetzt spielen die Tasten ab, statt zu speichern.',where:{sel:'[data-d192fn="prog"]'},check:()=>!d192.prog},
+      {title:'Starte Chase 1',text:'Drück CHASE 1 und stell mit dem SPEED-Fader das Tempo ein.',hint:'CHASE 1, dann SPEED',why:'SPEED bestimmt die Zeit pro Schritt, FADE TIME die Überblendung dazwischen.',where:{sel:'[data-d192chase="0"]'},check:()=>d192.run.chase===0},
+      {title:'Blackout an und wieder aus',text:'Drück BLACKOUT zweimal.',hint:'Taste BLACK OUT',why:'Blackout schaltet nur die Ausgabe ab. Szenen und Chase laufen im Hintergrund weiter.',where:{sel:'[data-d192fn="blackout"]'},check:()=>evSince('d192blackout',d=>d.on)&&!d192.blackout},
+      Q('Music-Modus','Woher bekommt der Music-Modus den Takt?',['Aus dem Mikrofon bzw. der Musik','Aus dem DMX-Signal','Vom SPEED-Fader'],0,'Echte DMX-192 haben ein Mikrofon eingebaut. Lumen nimmt den Takt aus dem Song, der in Lumen läuft, oder (über https) vom Mikrofon. Das Rack kann später ein eigenes Mikro bekommen.')
+    ]}
+  );
   LESSONS.push({id:'realdmx',level:3,title:'Echtes Licht anschließen',sub:'Interface, Profil, Sicherheit',terms:['interface','profil','patch'],real:'Bei echten Pulten heißen Profile „Fixture Types“ oder „Personalities“. Man lädt sie meist aus einer Bibliothek. Die Kanalbelegung steht immer im Handbuch des Geräts (DMX-Chart).',steps:[
     Q('Quiz: Was brauchst du?','Was brauchst du, um mit LUMEN echte Scheinwerfer zu steuern?',['Nur ein HDMI-Kabel','Ein DMX-Interface (z. B. USB-DMX im Enttec-Pro-Stil) oder einen Art-Net-Node mit der LUMEN-Bridge, dazu Chrome oder Edge am Computer','Bluetooth','Geht gar nicht'],1,'Der Browser spricht USB-Interfaces über Web Serial an (nur Chrome/Edge am Computer). Netzwerk-Nodes erreicht er über die kleine Bridge.'),
     Q('Quiz: Kanalbelegung','Woher weißt du, welcher Kanal deines echten Scheinwerfers was macht?',['Raten','Aus dem DMX-Chart im Handbuch, passend zum eingestellten Modus','Aus dem Glossar','Jedes Gerät ist gleich'],1,'Jedes Gerät und jeder Modus ist anders. Ohne Handbuch kein korrektes Profil.'),
@@ -2943,8 +3304,10 @@ setInterval(()=>{if(count)console.log(count+' Art-Net-Pakete gesendet');count=0;
         const td3=document.createElement('td'); const inp=document.createElement('input'); inp.type='number';inp.min='1';inp.max='512';inp.step='1';inp.value=f.address;inp.setAttribute('aria-label',`DMX Startadresse ${f.name}`);
         inp.addEventListener('change',()=>{const newAddress=Number(inp.value);if(!isPatchValid(i,newAddress)){toast('Ungültige oder überlappende DMX-Adresse');inp.value=f.address;return;}f.address=newAddress;hardwareSyncLegacyAddresses();updatePatch();updateInspector();persist();toast(`${f.name} auf DMX ${pad(newAddress)} gepatcht`);});
         td3.appendChild(inp);
+        const tdR=document.createElement('td');const rl=document.createElement('input');rl.type='number';rl.min='0';rl.max='170';rl.step='1';rl.value=rack.leds[i];rl.className='patch-rackleds';rl.setAttribute('aria-label',`LEDs am Rack ${f.name}`);
+        rl.addEventListener('change',()=>{rack.leds[i]=clamp(Math.round(Number(rl.value)||0),0,170);rl.value=rack.leds[i];rackSave();learnEvent('rackLeds',{i,n:rack.leds[i]});});tdR.append(rl);
         const td4=document.createElement('td');td4.className='patch-live';
-        tr.append(td1,td2,td3,td4);tbody.appendChild(tr);
+        tr.append(td1,td2,td3,tdR,td4);tbody.appendChild(tr);
       });
     }
     const frame=buildFrame(performance.now()/1000);
