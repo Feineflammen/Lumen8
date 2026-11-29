@@ -2,6 +2,10 @@
 
 Virtuelles Lichtpult mit 3D-Bühne, Lernprogramm und Ausgabe an echtes Licht – dazu ein Puppenbühnen-Rack mit ESP32-S3, das eigene WLAN macht und Lumen gleich mitbringt.
 
+![Die Puppenbühne: Traverse mit drei PARs in Grün, Amber und Rot, rechts das Flightcase-Rack mit den gelben Status-LEDs](docs/bilder/buehne.jpg)
+
+*Alles gedruckt, alles über WLAN gesteuert: drei PARs mit je 3 WS2812, rechts das Rack mit dem ESP32-S3.*
+
 > Dieses Projekt wurde mit einer KI gebaut. Es kann Fehler enthalten. Kein Ersatz für ein Show-Pult.
 
 ## Inhalt
